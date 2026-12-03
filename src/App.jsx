@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { analyticsEnabled, openCookieSettings } from './analytics.js'
-import { hero, food, whatsOn, privateHire, nearbyNote, eras } from './content.js'
+import { hero, story, food, whatsOn, privateHire, nearbyNote, eras, christmasSeason, christmasDecor } from './content.js'
 import BookingWidget from './BookingWidget.jsx'
 import RoomCards from './RoomCards.jsx'
 import { useLiveAvailability, shortDate } from './liveAvailability.js'
@@ -39,6 +39,39 @@ const YEARS_BACK = new Date().getFullYear() - OLDEST
 // How old each entry looks (0 = today, 1 = oldest), from its year: see ageing.js
 const AGES = agesFor(ALL.map((x) => x.year)).map((x) => x.age)
 const ageStyle = (a) => ({ '--age': a.toFixed(4) })
+
+const SNOWFLAKES = Array.from({ length: 52 }, (_, i) => ({
+  x: (i * 29 + 7) % 100,
+  size: 1.6 + ((i * 13) % 54) / 10,
+  delay: -((i * 17) % 28),
+  duration: 13 + ((i * 7) % 17),
+  drift: ((i % 2 ? 1 : -1) * (10 + (i * 5) % 34)),
+  opacity: 0.28 + ((i * 11) % 48) / 100,
+  depth: i % 3,
+}))
+
+function ChristmasDecor() {
+  return (
+    <div className="christmas-decor" aria-hidden="true">
+      <div className="christmas-snow">
+        {SNOWFLAKES.map((f, i) => (
+          <i
+            key={i}
+            className={`d${f.depth}`}
+            style={{
+              '--x': `${f.x}vw`,
+              '--s': `${f.size}px`,
+              '--d': `${f.delay}s`,
+              '--t': `${f.duration}s`,
+              '--drift': `${f.drift}px`,
+              '--o': f.opacity,
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function Header() {
   const [solid, setSolid] = useState(ON_HISTORY)
@@ -84,8 +117,10 @@ function Hero() {
     <section className="hero" id="top">
       <Slideshow photos={photos} imgClass="hero-img" imgProps={{ fetchpriority: 'high' }} label="Photos of the White Swan" />
       <div className="hero-shade" />
+      {christmasSeason && <img className="hero-garland" src={christmasDecor.mutedSwag} alt="" aria-hidden="true" />}
       <div className="hero-copy wrap">
         <PhotoEditButton k="home.hero" fallback={HERO_PHOTOS} label="Edit hero photos" />
+        {christmasSeason && <Edit k="home.hero.season" className="christmas-badge" plain>{hero.season}</Edit>}
         <p className="hero-place"><i className="hrule" /><Edit k="home.hero.place" as="span" plain>{hero.place}</Edit><i className="hrule" /></p>
         <h1 className="hero-title" aria-label={`${cased.join(' ')} since ${since}`}>
           {hero.title.map((t, i) => (
@@ -349,7 +384,9 @@ function FindUs() {
 function TimeGate() {
   return (
     <section className="gate" id="story">
+      {christmasSeason && <img className="story-garland" src={christmasDecor.garlandArch} alt="" aria-hidden="true" />}
       <div className="wrap">
+        {christmasSeason && <Edit k="story.gate.season" className="christmas-badge story-badge" plain>{story.season}</Edit>}
         <Edit k="story.gate.eyebrow" className="eyebrow reveal" plain>Our story</Edit>
         <h2 className="gate-title reveal"><Edit k="story.gate.title1" as="span" plain>{titleCase('Keep scrolling.')}</Edit><br /><Edit k="story.gate.title2" as="em" plain>{titleCase(`Go back ${YEARS_BACK} years.`)}</Edit></h2>
         <Edit k="story.gate.lead" className="lead reveal" rich>Every step down this page is a step back in time, from the Swan you know to the castle across the road.</Edit>
@@ -514,6 +551,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
+        {christmasSeason && <img className="footer-holly" src={christmasDecor.hollyGold} alt="" aria-hidden="true" />}
         <Edit k="footer.line" className="foot-line" plain>The warmest welcome at an inn.</Edit>
         <EditLink k={ON_HISTORY ? 'footer.back.story' : 'footer.back'} className="pill light" href={ON_HISTORY ? HOME : '#top'} newTab={false}>{ON_HISTORY ? 'Back to today' : 'Back to the top'}</EditLink>
         <div className="foot-grid">
@@ -566,7 +604,8 @@ export default function App() {
 function Page() {
   useReveal()
   return (
-    <>
+    <div className={christmasSeason ? 'christmas-season' : undefined}>
+      {christmasSeason && <ChristmasDecor />}
       <Header />
       {ON_HISTORY ? (
         <main className="history-page">
@@ -582,6 +621,6 @@ function Page() {
       )}
       <Footer />
       <MobileBar />
-    </>
+    </div>
   )
 }

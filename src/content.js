@@ -11,6 +11,19 @@
 // flickr.com/photos/ell-r-brown/4435838679, CC BY 2.0 (licence checked on the Flickr page, 20 Oct 2026).
 // Uploaded to the repo as 4435838679_56b8a794c8_o.jpg (Flickr original); resized to 2400 x 1800 for the web.
 import heroToday from './assets/hero-white-swan-elliott-brown-2010.jpg'
+// Seasonal hero photo supplied by the site owner as christmas_hero.jpg.
+import christmasHero from './assets/christmas_hero.jpg'
+// Seasonal What's on background: converted from the site owner's IMG_4856.HEIC and resized to 1600 x 1200.
+import christmasWeekBg from './assets/christmas_week-bg.jpg'
+// Seasonal decoration assets: the holly engraving is recoloured/cropped from rawpixel image 6730489,
+// a transparent vintage holly border marked public domain/CC0 in its embedded image metadata.
+// The corner pieces are cropped from the same engraving so the seasonal decoration stays in one visual language.
+import christmasHollyGold from './assets/christmas-holly-engraving-gold.webp'
+// Frosted pine arch: pngpix.com/png/festive-christmas-garland-decoration-png-vhuqd8syp4ikdx2w.html,
+// marked free for personal and commercial use with no attribution required (checked 3 Dec 2026).
+// Cropped and softened at the lower edge for the page openings.
+import christmasGarlandArch from './assets/christmas-frosted-garland-arch.webp'
+import christmasMutedSwag from './assets/christmas-muted-swag.webp'
 // Eat & drink photo: burger, uploaded to the repo by the site owner as 7E8A9056-4066-4CDC-93B6-B1C989B87BB4.jpg
 // (551 x 737, dated 16 July 2026 in its metadata; no photographer or source recorded). Replaces interior-today.jpg.
 import foodBurger from './assets/7E8A9056-4066-4CDC-93B6-B1C989B87BB4.jpg'
@@ -33,6 +46,19 @@ import oldMarketway from './assets/marketway.jpg'
 import crossThen from './assets/marketcross-then.jpg'
 import crossNow from './assets/marketcross-now.jpg'
 
+export const isChristmasSeason = (date = new Date()) => date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() === 1)
+export const christmasSeason = isChristmasSeason()
+
+export const christmasDecor = {
+  hollyGold: christmasHollyGold,
+  garlandArch: christmasGarlandArch,
+  mutedSwag: christmasMutedSwag,
+}
+
+export const story = {
+  season: 'Christmas through the Swan’s story',
+}
+
 export const contact = {
   phone: '01564 660 303',
   phoneHref: 'tel:+441564660303',
@@ -50,11 +76,14 @@ export const contact = {
 export const seekda = { propertyCode: 'S006498', widgetId: 'BOOKINGWIDGET' }
 
 export const hero = {
-  image: heroToday,
+  image: christmasSeason ? christmasHero : heroToday,
   place: 'Henley-in-Arden · Warwickshire',
+  season: 'Merry Christmas from the Swan',
   title: ['The warmest', 'welcome', 'at an inn'],
   since: '1352',
-  intro: 'Rooms upstairs, good food downstairs, and a timber-framed bar that’s been pulling pints on the High Street for centuries.',
+  intro: christmasSeason
+    ? 'Rooms upstairs, good food downstairs, and a timber-framed bar dressed for Christmas on the High Street.'
+    : 'Rooms upstairs, good food downstairs, and a timber-framed bar that’s been pulling pints on the High Street for centuries.',
 }
 
 export const rooms = {
@@ -97,7 +126,7 @@ export const food = {
 }
 
 export const whatsOn = {
-  image: whatsonLive,
+  image: christmasSeason ? christmasWeekBg : whatsonLive,
   headline: 'Karaoke on Fridays, DJ Jacko on Saturdays',
   text: 'Every weekend in the bar.',
 }

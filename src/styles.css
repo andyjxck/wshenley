@@ -11,6 +11,9 @@
   --grain: 0.02;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --header: 64px;
+  --christmas-red: #b72d24;
+  --christmas-green: #1f6f43;
+  --christmas-gold: #e7bd69;
 }
 
 * { box-sizing: border-box; }
@@ -48,6 +51,221 @@ p { margin: 0 0 1em; }
 .reveal { opacity: 0; transform: translate3d(0, 26px, 0); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 
+.christmas-decor { pointer-events: none; }
+.christmas-snow { position: fixed; inset: 0; z-index: 47; overflow: hidden; }
+.christmas-snow i {
+  position: absolute; top: -7vh; left: var(--x); width: var(--s); height: var(--s);
+  border-radius: 48% 52% 50% 50%; background: radial-gradient(circle at 35% 35%, #fff 0 28%, #f8fbff 58%, rgba(248,251,255,.72) 100%);
+  opacity: var(--o); box-shadow: 0 0 6px rgba(255,255,255,.68);
+  animation: snowfall var(--t) linear infinite; animation-delay: var(--d); will-change: transform;
+}
+.christmas-snow i.d0 { filter: blur(.8px); opacity: calc(var(--o) * .68); }
+.christmas-snow i.d2 { filter: blur(.25px); box-shadow: 0 0 10px rgba(255,255,255,.78); }
+@keyframes snowfall {
+  from { transform: translate3d(0, -7vh, 0) rotate(0deg); }
+  to { transform: translate3d(var(--drift), 112vh, 0) rotate(22deg); }
+}
+
+/* Seasonal decoration: engraved holly clipped into the card corners, plus integrated colour.
+   The imagery and snow carry the realism; the interface itself uses one heritage print motif. */
+.christmas-season .eyebrow { color: #9f342b; }
+.christmas-season .book {
+  overflow: hidden;
+  box-shadow:
+    0 24px 50px -32px rgba(30,20,10,.35),
+    0 0 0 1px var(--line),
+    inset 0 0 0 1px rgba(231,189,105,.36);
+}
+.christmas-season .week {
+  position: relative;
+  box-shadow:
+    0 30px 60px -28px rgba(20,12,6,.55),
+    0 0 0 1px rgba(241,217,181,.2),
+    inset 0 0 0 1px rgba(231,189,105,.18);
+}
+.christmas-season .book::before,
+.christmas-season .book::after,
+.christmas-season .week::before,
+.christmas-season .week::after {
+  content: ''; position: absolute; top: 0; z-index: 0; width: clamp(64px, 9vw, 92px); aspect-ratio: 220 / 256;
+  background-position: top left; background-repeat: no-repeat; background-size: contain; pointer-events: none;
+}
+.christmas-season .book::before,
+.christmas-season .week::before { left: 0; }
+.christmas-season .book::after,
+.christmas-season .week::after { right: 0; }
+.christmas-season .book::before { background-image: url('./assets/christmas-holly-corner-left-green.webp'); opacity: .34; }
+.christmas-season .book::after { background-image: url('./assets/christmas-holly-corner-right-green.webp'); opacity: .34; }
+.christmas-season .week::before { background-image: url('./assets/christmas-holly-corner-left-gold.webp'); opacity: .3; }
+.christmas-season .week::after { background-image: url('./assets/christmas-holly-corner-right-gold.webp'); opacity: .3; }
+.book-head, .booking, .live-status, .week-head, .week-days { position: relative; z-index: 1; }
+
+/* Buttons are decorated through colour and a fine gilt edge, not pasted-on objects. */
+.christmas-season .pill.dark,
+.christmas-season .mobile-bar a.main,
+.christmas-season .site-header:not(.solid) .pill.dark {
+  background: #173d2c; color: #fffdf9;
+  box-shadow: inset 0 0 0 1px rgba(231,189,105,.42), 0 8px 20px -12px rgba(23,61,44,.65);
+}
+.christmas-season .pill.light {
+  box-shadow: inset 0 0 0 1px rgba(183,45,36,.28), 0 8px 20px -14px rgba(0,0,0,.38);
+}
+.christmas-season .pill.ghost {
+  border-color: rgba(231,189,105,.72); color: #ffe7b8;
+  box-shadow: inset 0 0 0 1px rgba(231,189,105,.14);
+}
+.footer-holly { display: block; width: min(290px, 72vw); height: auto; margin: 0 auto 16px; opacity: .9; }
+
+/* A warmer seasonal ground behind the transparent sections. */
+.christmas-season {
+  background:
+    radial-gradient(760px 420px at 8% 18%, rgba(183,45,36,.055), transparent 72%),
+    radial-gradient(820px 460px at 94% 34%, rgba(31,111,67,.055), transparent 72%),
+    linear-gradient(180deg, rgba(231,189,105,.035), rgba(183,45,36,.018));
+}
+
+/* The frosted arch is the main decorative gesture: it frames the opening type like a
+   Christmas front door, rather than sitting on top of buttons or cards. */
+.hero-garland, .story-garland {
+  position: absolute; left: 50%; pointer-events: none; user-select: none;
+  transform: translateX(-50%); width: min(1040px, 132vw); height: auto;
+}
+.hero-garland {
+  top: clamp(-126px, -7vw, -76px); opacity: .46; width: min(820px, 112vw);
+  filter: drop-shadow(0 14px 20px rgba(0,0,0,.28)) saturate(.92);
+}
+.story-garland {
+  top: calc(var(--header) - 118px); opacity: .52;
+  filter: saturate(.9) drop-shadow(0 12px 18px rgba(70,42,14,.14));
+}
+.christmas-season .gate { position: relative; overflow: hidden; }
+.christmas-season .gate .wrap { position: relative; z-index: 1; }
+.story-badge { color: #7f251f; border-color: rgba(159,52,43,.28); background: rgba(255,253,249,.58); box-shadow: inset 0 0 0 1px rgba(231,189,105,.18); }
+
+/* Seasonal surface colour: enough to read as a makeover even where there is no imagery. */
+.christmas-season .flip-face {
+  box-shadow:
+    0 18px 40px -26px rgba(30,20,10,.45),
+    0 0 0 1px rgba(183,45,36,.12),
+    inset 0 0 0 1px rgba(231,189,105,.2);
+}
+.christmas-season .menus a { border-top-color: rgba(159,52,43,.22); }
+.christmas-season .menus li:last-child a { border-bottom-color: rgba(159,52,43,.22); }
+.christmas-season .menus a:hover { background: linear-gradient(90deg, rgba(183,45,36,.055), transparent 70%); }
+.christmas-season .enquiry {
+  box-shadow: 0 0 0 1px rgba(183,45,36,.14), inset 0 0 0 1px rgba(231,189,105,.24);
+}
+.christmas-season .era-jump a {
+  background: rgba(255,253,249,.5);
+  box-shadow: 0 0 0 1px rgba(159,52,43,.2), inset 0 0 0 1px rgba(231,189,105,.16);
+}
+.christmas-season .era-jump a:hover { background: rgba(31,111,67,.07); }
+.christmas-season .section h2 { color: #173d2c; }
+.christmas-season .menus b { color: #173d2c; }
+.christmas-season .this-week .week { background: linear-gradient(180deg, #234d39, #142e22); }
+.christmas-season .flip-back-top { border-bottom-color: rgba(159,52,43,.24); }
+.christmas-season .flip-icons li { background: rgba(31,111,67,.09); color: #1f6f43; }
+
+.christmas-season .flip-front {
+  box-shadow:
+    0 18px 40px -26px rgba(30,20,10,.45),
+    0 0 0 1px rgba(231,189,105,.34),
+    0 0 24px -18px rgba(31,111,67,.55);
+}
+.christmas-season .flip-name { background: linear-gradient(transparent, rgba(18,48,34,.94)); }
+.christmas-season .flip-hint { color: #e7bd69; opacity: .9; }
+.christmas-season .flip-back {
+  padding-top: 0;
+  background: linear-gradient(180deg, #fffdf9, #f8f1e7);
+}
+.christmas-season .flip-back-top {
+  margin: 0 -20px 12px; padding: 16px 20px 13px;
+  background: linear-gradient(135deg, #173d2c, #0f2b1e);
+  border-bottom: 1px solid rgba(231,189,105,.42);
+}
+.christmas-season .flip-back-top h3 { color: #fffdf9; }
+.christmas-season .flip-back-top .flip-sleeps { color: #e7bd69; }
+.christmas-season .flip-back-btn { color: #8f2f28; }
+.christmas-season .flip-badge.free { background: #173d2c; color: #fffdf9; box-shadow: 0 6px 18px -8px rgba(0,0,0,.5); }
+.christmas-season .book .bf-button-primary { background: #173d2c !important; border-color: #173d2c !important; box-shadow: inset 0 0 0 1px rgba(231,189,105,.34); }
+
+/* The same seasonal system carries through every major surface, not just the hero. */
+.christmas-season .ticks li::before { background: #1f6f43; box-shadow: 0 0 0 2px rgba(231,189,105,.32); }
+.christmas-season .ticks li, .christmas-season .plain li { border-bottom-color: rgba(159,52,43,.18); }
+
+.christmas-season .menus a {
+  margin-bottom: 10px; padding: 16px 18px; border: 1px solid rgba(159,52,43,.2); border-radius: 14px;
+  background: linear-gradient(90deg, rgba(31,111,67,.055), rgba(231,189,105,.045));
+  box-shadow: inset 0 0 0 1px rgba(231,189,105,.12);
+}
+.christmas-season .menus li:last-child a { border-bottom: 1px solid rgba(159,52,43,.2); }
+.christmas-season .menus a:hover { padding-left: 18px; border-color: rgba(31,111,67,.38); background: linear-gradient(90deg, rgba(31,111,67,.09), rgba(231,189,105,.06)); }
+.christmas-season .drink {
+  padding: 18px 20px; border-radius: 14px; background: rgba(255,253,249,.55);
+  box-shadow: inset 0 0 0 1px rgba(231,189,105,.24), 0 0 0 1px rgba(159,52,43,.1);
+}
+.christmas-season .drink h3 { color: #173d2c; }
+.christmas-season .drink h3 a { color: inherit; }
+
+/* Private-hire enquiry: keep the original form exactly as designed; only clip the same
+   engraved holly into the top corners during the season. */
+.christmas-season .enquiry { position: relative; overflow: hidden; }
+.christmas-season .enquiry::before,
+.christmas-season .enquiry::after {
+  content: ''; position: absolute; top: 0; z-index: 0; width: 72px; aspect-ratio: 220 / 256;
+  background-position: top left; background-repeat: no-repeat; background-size: contain; pointer-events: none; opacity: .3;
+}
+.christmas-season .enquiry::before { left: 0; background-image: url('./assets/christmas-holly-corner-left-green.webp'); }
+.christmas-season .enquiry::after { right: 0; background-image: url('./assets/christmas-holly-corner-right-green.webp'); }
+.christmas-season .enquiry > * { position: relative; z-index: 1; }
+
+/* Visit and nearby use the same card language rather than staying untouched. */
+.christmas-season .visit-grid > div {
+  padding: 18px 20px; border-radius: 14px; background: rgba(255,253,249,.55);
+  box-shadow: inset 0 0 0 1px rgba(231,189,105,.24), 0 0 0 1px rgba(159,52,43,.1);
+}
+.christmas-season .visit-grid .h-label, .christmas-season .nearby-block > .h-label { color: #8f2f28; }
+.christmas-season .text-link { color: #173d2c; }
+.christmas-season .nearby li { border-bottom-color: rgba(159,52,43,.18); }
+.christmas-season .nearby a { color: #173d2c; }
+.christmas-season .nb-dist { color: #1f6f43 !important; }
+
+/* Story details continue the system below the opening. */
+.christmas-season .era-jump b { color: #173d2c; }
+.christmas-season .era-jump span { color: #8f2f28; }
+html[data-page="history"] .christmas-season .entry h3 { color: #173d2c; }
+html[data-page="history"] .christmas-season .look {
+  background: rgba(31,111,67,.055); box-shadow: 0 0 0 1px rgba(159,52,43,.2), inset 0 0 0 1px rgba(231,189,105,.16);
+}
+
+/* The story page uses the season in its own visual language: ink colour, the time rail,
+   and the year dial join the garland rather than remaining unchanged underneath it. */
+html[data-page="history"] .christmas-season .era-head h2 { color: #173d2c; }
+html[data-page="history"] .christmas-season .entry-year span { color: #8f2f28; }
+html[data-page="history"] .christmas-season .christmas-snow i {
+  background: radial-gradient(circle at 35% 35%, #fff 0 25%, #edf5ff 56%, rgba(177,198,220,.9) 100%);
+  box-shadow: 0 0 5px rgba(80,100,125,.32);
+}
+.christmas-season .gate-arrow { background: linear-gradient(#9f342b, rgba(231,189,105,0)); }
+.christmas-season .rail i { background: linear-gradient(#b72d24, #1f6f43); }
+.christmas-season .dial {
+  padding: 10px 12px; border-radius: 14px; background: rgba(23,61,44,.9);
+  box-shadow: inset 0 0 0 1px rgba(231,189,105,.34), 0 10px 24px -18px rgba(20,30,24,.55);
+}
+.christmas-season .dial-era { color: rgba(231,189,105,.9); }
+.christmas-season .dial-year { color: #fffdf9; }
+
+@media (max-width: 720px) {
+  .christmas-season .book::before,
+  .christmas-season .book::after,
+  .christmas-season .week::before,
+  .christmas-season .week::after { width: 58px; }
+  .hero-garland { width: 126vw; top: -82px; opacity: .42; }
+  .story-garland { width: 154vw; top: calc(var(--header) - 72px); opacity: .45; }
+  .christmas-season .book::after, .christmas-season .week::after { opacity: .22; }
+  .footer-holly { width: min(230px, 68vw); }
+}
+
 /* header */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background .35s, color .35s, box-shadow .35s; padding-top: env(safe-area-inset-top); }
 .site-header.solid { background: color-mix(in srgb, var(--bg) 88%, transparent); color: var(--ink); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
@@ -73,6 +291,20 @@ p { margin: 0 0 1em; }
 .hrule.long { width: clamp(38px, 9vw, 110px); }
 @keyframes ruleIn { from { transform: scaleX(0); opacity: 0; } }
 .hero-place { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(18px, 3.4vh, 30px); font: 600 .72rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: #f1d9b5; animation: fadeIn 1.2s .1s var(--ease) both; }
+.christmas-badge {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content;
+  margin: 0 auto clamp(14px, 2.4vh, 22px); padding: 9px 15px; border-radius: 999px;
+  border: 1px solid rgba(241,217,181,.42); background: rgba(56,20,15,.34);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), 0 0 24px rgba(183,45,36,.18);
+  color: #ffe0a3; font: 600 .7rem/1.35 var(--sans); letter-spacing: .2em; text-transform: uppercase; text-align: center;
+  max-width: calc(100vw - 48px); animation: fadeIn 1.2s .05s var(--ease) both;
+}
+.christmas-badge::before, .christmas-badge::after {
+  content: ''; width: 18px; height: 1px; background: linear-gradient(90deg, transparent, #d84238, transparent);
+}
+@media (max-width: 720px) {
+  .christmas-badge { padding: 8px 12px; font-size: .62rem; letter-spacing: .16em; }
+}
 .hero-title { display: flex; flex-direction: column; align-items: center; margin: 0; max-width: none; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
 .hero-title .ht { display: block; overflow: hidden; padding: .04em .08em .1em; }
 .hero-title .ht > span { display: block; animation: lineUp 1.25s var(--d) cubic-bezier(.2,.75,.15,1) both; }
@@ -91,7 +323,7 @@ p { margin: 0 0 1em; }
 
 /* booking */
 /* booking bar, now at the top of the rooms section above the flip cards */
-.book { margin: 38px 0 0; background: var(--paper); border-radius: 18px; padding: 26px; box-shadow: 0 24px 50px -32px rgba(30,20,10,.35), 0 0 0 1px var(--line); }
+.book { position: relative; margin: 38px 0 0; background: var(--paper); border-radius: 18px; padding: 26px; box-shadow: 0 24px 50px -32px rgba(30,20,10,.35), 0 0 0 1px var(--line); }
 .book + .flip-grid { margin-top: 26px; }
 .booking { min-width: 0; }
 .kbe-bar { max-width: 100%; }
@@ -193,6 +425,8 @@ p { margin: 0 0 1em; }
 .whats-on { position: relative; clip-path: inset(0); color: #fff; padding: clamp(120px, 18vw, 220px) 0; overflow: hidden; background: #1c1814; }
 .whats-on > img, .whats-on .whats-img { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; filter: blur(6px); transform: scale(1.08); }
 .whats-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,10,8,.85), rgba(12,10,8,.35)); }
+.christmas-season .whats-on > img, .christmas-season .whats-on .whats-img { filter: blur(1.5px); transform: scale(1.025); }
+.christmas-season .whats-shade { background: linear-gradient(90deg, rgba(12,10,8,.72), rgba(12,10,8,.2)); }
 .whats-copy { position: relative; }
 .whats-on .eyebrow { color: #f1d9b5; }
 .whats-on h2 { max-width: none; white-space: pre-line; }
@@ -876,3 +1110,13 @@ html[data-page="history"] .site-footer a { color: inherit; }
 @keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 1080px) { .cookie-banner { bottom: calc(84px + env(safe-area-inset-bottom)); left: 10px; width: calc(100% - 20px); } }
 @media (prefers-reduced-motion: reduce) { .cookie-banner { animation: none; } }
+
+/* Seasonal treatment for the small interface surfaces as well, so nothing obvious is left untouched. */
+.christmas-season .cookie-banner {
+  background: linear-gradient(180deg, #fffdf9, #f8f1e7);
+  box-shadow: 0 18px 50px -24px rgba(20,12,6,.45), 0 0 0 1px rgba(159,52,43,.18), inset 0 0 0 1px rgba(231,189,105,.3);
+}
+.christmas-season .cookie-banner b { color: #173d2c; }
+.christmas-season .cookie-btns .pill.ghost-dark { color: #8f2f28; border-color: rgba(159,52,43,.35); }
+.christmas-season .mobile-bar { box-shadow: 0 10px 30px rgba(20,12,6,.24), 0 0 0 1px rgba(231,189,105,.34); }
+.christmas-season .mobile-bar a:first-child { color: #173d2c; }
