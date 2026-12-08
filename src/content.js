@@ -9,12 +9,12 @@
 
 // Homepage hero: Elliott Brown, "The White Swan, 100 High Street, Henley-in-Arden", taken 14 March 2010,
 // flickr.com/photos/ell-r-brown/4435838679, CC BY 2.0 (licence checked on the Flickr page, 20 Oct 2026).
-// Uploaded to the repo as 4435838679_56b8a794c8_o.jpg (Flickr original); resized to 2400 x 1800 for the web.
-import heroToday from './assets/hero-white-swan-elliott-brown-2010.jpg'
-// Seasonal hero photo supplied by the site owner as christmas_hero.jpg.
-import christmasHero from './assets/christmas_hero.jpg'
-// Seasonal What's on background: converted from the site owner's IMG_4856.HEIC and resized to 1600 x 1200.
-import christmasWeekBg from './assets/christmas_week-bg.jpg'
+// Uploaded to the repo as 4435838679_56b8a794c8_o.jpg (Flickr original); resized to 1920 x 1440 and compressed as WebP.
+import heroToday from './assets/hero-white-swan-elliott-brown-2010.webp'
+// Seasonal hero photo supplied by the site owner as christmas_hero.jpg, compressed as WebP.
+import christmasHero from './assets/christmas-hero.webp'
+// Seasonal What's on background: converted from the site owner's IMG_4856.HEIC, resized to 1200 x 900 and compressed as WebP.
+import christmasWeekBg from './assets/christmas-week-bg.webp'
 // Seasonal decoration assets: the holly engraving is recoloured/cropped from rawpixel image 6730489,
 // a transparent vintage holly border marked public domain/CC0 in its embedded image metadata.
 // The corner pieces are cropped from the same engraving so the seasonal decoration stays in one visual language.
@@ -25,26 +25,26 @@ import christmasHollyGold from './assets/christmas-holly-engraving-gold.webp'
 import christmasGarlandArch from './assets/christmas-frosted-garland-arch.webp'
 import christmasMutedSwag from './assets/christmas-muted-swag.webp'
 // Eat & drink photo: burger, uploaded to the repo by the site owner as 7E8A9056-4066-4CDC-93B6-B1C989B87BB4.jpg
-// (551 x 737, dated 16 July 2026 in its metadata; no photographer or source recorded). Replaces interior-today.jpg.
-import foodBurger from './assets/7E8A9056-4066-4CDC-93B6-B1C989B87BB4.jpg'
-import whatsonLive from './assets/week-bg.jpg' // Flickr 2012 "The Henley White Swan 2" (account "Henley White Swan"; not claimed as the hotel's on the page)
+// (551 x 737, dated 16 July 2026 in its metadata; no photographer or source recorded). Replaces interior-today.jpg and is compressed as WebP.
+import foodBurger from './assets/food-burger.webp'
+import whatsonLive from './assets/week-bg.webp' // Flickr 2012 "The Henley White Swan 2" (account "Henley White Swan"; not claimed as the hotel's on the page)
 // Elliott Brown, "The White Swan Secret Garden - Henley-in-Arden - sign", 4 June 2016,
 // flickr.com/photos/ell-r-brown/27425128576, CC BY-SA 2.0 (licence checked on the Flickr
-// page, 20 Oct 2026). Flickr's 1600 x 1200 size, re-saved as JPEG; not cropped or retouched.
-import garden from './assets/secret-garden-elliott-brown-2016.jpg'
-import pint1963 from './assets/7752523264_8a0e5580b9_b 3.jpg'
-import coach2010 from './assets/coach-entrance-2010.jpg'
-import postcardUndated from './assets/postcard-undated.jpg'
-import postcard1914 from './assets/postcard-pre1914.jpg'
-import lantern from './assets/lantern-c1900.jpg'
-import oldSepia from './assets/white_swan_sepia.jpg'
-import oldPortrait from './assets/white_swan_portrait.jpg'
-import oldMarketway from './assets/marketway.jpg'
+// page, 20 Oct 2026). Flickr's 1600 x 1200 size, re-saved as WebP; not cropped or retouched.
+import garden from './assets/secret-garden-elliott-brown-2016.webp'
+import pint1963 from './assets/pint-1963.webp'
+import coach2010 from './assets/coach-entrance-2010.webp'
+import postcardUndated from './assets/postcard-undated.webp'
+import postcard1914 from './assets/postcard-pre1914.webp'
+import lantern from './assets/lantern-c1900.webp'
+import oldSepia from './assets/white-swan-sepia.webp'
+import oldPortrait from './assets/white-swan-portrait.webp'
+import oldMarketway from './assets/marketway.webp'
 // Before-and-after pair: the marketway photo upscaled and lined up with a Street View frame of
 // the same spot (see /home/sprite/slider/make_pair.py). The "now" frame is a stand-in until a
 // photo is taken from the same place.
-import crossThen from './assets/marketcross-then.jpg'
-import crossNow from './assets/marketcross-now.jpg'
+import crossThen from './assets/marketcross-then.webp'
+import crossNow from './assets/marketcross-now.webp'
 
 export const isChristmasSeason = (date = new Date()) => date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() === 1)
 export const christmasSeason = isChristmasSeason()
@@ -77,6 +77,7 @@ export const seekda = { propertyCode: 'S006498', widgetId: 'BOOKINGWIDGET' }
 
 export const hero = {
   image: christmasSeason ? christmasHero : heroToday,
+  evergreenImage: heroToday,
   place: 'Henley-in-Arden · Warwickshire',
   season: 'Merry Christmas from the Swan',
   title: ['The warmest', 'welcome', 'at an inn'],
@@ -95,7 +96,7 @@ export const rooms = {
   list: [
     { name: 'Diamond Suite', code: 'DIAMOND_', sleeps: 2, image: 'https://res.cloudinary.com/seekda/image/upload/w_768,h_576,c_fill,f_auto,fl_lossy,q_auto/production/S006498/IMG_6602.jpg', text: 'Our suite with a king size bed and a bathroom with both a bath and a shower.', history: 'The story here is that King Charles II stopped at the Swan in 1651, on the run and disguised as a servant. We like to think he had our best room.', icons: ['king', 'bath', 'shower', 'tv', 'kettle', 'heating', 'hairdryer', 'towels', 'historic'] },
     { name: 'Johnson Suite', code: 'JOHNSON_', sleeps: 2, image: 'https://res.cloudinary.com/seekda/image/upload/w_768,h_576,c_fill,f_auto,fl_lossy,q_auto/production/S006498/IMG_6597.jpg', text: 'A large king size room, perfect for a special occasion.', history: 'Named after Dr Samuel Johnson, who spent a night in Henley in March 1776. Rumour has it he spent it at the Swan. A copy of his famous Dictionary is kept in the room.', icons: ['king', 'shower', 'tv', 'kettle', 'heating', 'hairdryer', 'towels', 'bedding'] },
-    { name: 'Room 11', code: 'DBL', sleeps: 2, image: 'https://res..com/seekda/image/upload/w_768,h_576,c_fill,f_auto,fl_lossy,q_auto/production/S006498/IMG_6598.jpg', text: 'A double room with an en-suite shower, full of old-building character.', icons: ['double', 'shower', 'tv', 'kettle', 'heating', 'hairdryer', 'towels', 'historic'] },
+    { name: 'Room 11', code: 'DBL', sleeps: 2, image: 'https://res.cloudinary.com/seekda/image/upload/w_768,h_576,c_fill,f_auto,fl_lossy,q_auto/production/S006498/IMG_6598.jpg', text: 'A double room with an en-suite shower, full of old-building character.', icons: ['double', 'shower', 'tv', 'kettle', 'heating', 'hairdryer', 'towels', 'historic'] },
     { name: 'Room 12', code: 'SUPERKIN', sleeps: 2, image: '', text: 'A king size bed, an en-suite shower and plenty of old-inn character.', icons: ['king', 'shower', 'tv', 'kettle', 'heating', 'hairdryer', 'towels', 'historic'] },
     { name: 'Room 14', code: 'SUPERKI1', sleeps: 2, image: '', text: 'A king size bed and an en-suite shower, with plenty of old-inn character.', icons: ['king', 'shower', 'tv', 'kettle', 'heating', 'hairdryer', 'towels', 'historic'] },
     { name: 'Room 15', code: 'DOUBLE_R', sleeps: 2, image: '', text: 'A comfortable double with an en-suite shower.', icons: ['double', 'shower', 'tv', 'kettle', 'heating', 'hairdryer', 'towels', 'historic'] },
@@ -112,11 +113,11 @@ export const rooms = {
 
 export const food = {
   image: foodBurger,
-  alt: 'A burger',
+  alt: 'A cheeseburger with lettuce and tomato served at the White Swan',
   intro: 'True homemade pub classics, with something for everyone.',
   menus: [
-    { name: 'Lunchtime menu', when: 'Monday to Saturday, 12pm to 6pm', href: 'https://www.whiteswanhenley.co.uk/_webedit/uploaded-files/All%20Files/Lunch%20Menu%20Front%20Page.png' },
-    { name: 'Evening menu', when: 'Monday to Saturday, 6pm to 9pm', href: 'https://www.whiteswanhenley.co.uk/_webedit/uploaded-files/All%20Files/Evening%20Menu.PNG' },
+    { name: 'Lunchtime menu', when: 'Monday to Saturday, 12pm to 6pm', href: './menus/lunch-menu.webp' },
+    { name: 'Evening menu', when: 'Monday to Saturday, 6pm to 9pm', href: './menus/evening-menu.webp' },
     { name: 'Sunday lunch', when: 'Sunday, 12pm to 5pm', href: 'tel:+441564660303' },
   ],
   drinks: [
@@ -211,7 +212,7 @@ export const eras = [
       // Bowling green: Hotel (1855) and HHC (1891 photograph). Andy: the Secret Garden
       // is condemned; public wording agreed with him is "currently closed" (no
       // legal/building status stated).
-      { year: '2016', kind: 'Documented', title: 'The Secret Garden', text: 'The Secret Garden sign, photographed in June 2016. The garden behind the hotel is the same lawn that was the Swan’s bowling green in Victorian times (see 1855). The Secret Garden is currently closed.', body: '', image: garden, credit: 'Photo: Elliott Brown, “The White Swan Secret Garden - Henley-in-Arden - sign”, on Flickr', creditHref: 'https://www.flickr.com/photos/ell-r-brown/27425128576/', licence: { label: 'CC BY-SA 2.0', href: 'https://creativecommons.org/licenses/by-sa/2.0/' }, changes: 'Resized. On this page it may be trimmed at the edges to fit and lightly toned by the page’s ageing effect; this adapted version is shared under CC BY-SA 2.0 too.' },
+      { year: '2016', kind: 'Documented', title: 'The Secret Garden', text: 'The Secret Garden sign, photographed in June 2016. The garden behind the hotel is the same lawn that was the Swan’s bowling green in Victorian times (see 1855). The Secret Garden is currently closed.', body: '', image: garden, imageAlt: 'The White Swan Secret Garden sign in June 2016', credit: 'Photo: Elliott Brown, “The White Swan Secret Garden - Henley-in-Arden - sign”, on Flickr', creditHref: 'https://www.flickr.com/photos/ell-r-brown/27425128576/', licence: { label: 'CC BY-SA 2.0', href: 'https://creativecommons.org/licenses/by-sa/2.0/' }, changes: 'Resized. On this page it may be trimmed at the edges to fit and lightly toned by the page’s ageing effect; this adapted version is shared under CC BY-SA 2.0 too.' },
       // REPORT. Only source: IMDb trivia for Michael Elphick (imdb.com/name/nm0255573/trivia/),
       // re-read 20 Oct 2026: "In September 2013, the new owners of the pub found a secret loft
       // space (an old priest hole) where Michael used to go to write letters to his
@@ -236,7 +237,7 @@ export const eras = [
       // belong to the hotel. The Flickr page names no photographer, only the account name
       // "Henley White Swan", which does not establish who took or owns it, so the page claims
       // no ownership or authorship.
-      { year: '1963', kind: 'Documented', title: 'A pint in 1963', text: 'Enjoying a pint at the Swan, more than sixty years ago.', body: '', flickr: { href: 'https://www.flickr.com/photos/henleywhiteswan/7752523264/', label: 'View on Flickr' }, image: pint1963, credit: 'Photo: “White-Swan-1963”, on Flickr', creditHref: 'https://www.flickr.com/photos/henleywhiteswan/7752523264/'},
+      { year: '1963', kind: 'Documented', title: 'A pint in 1963', text: 'Enjoying a pint at the Swan, more than sixty years ago.', body: '', flickr: { href: 'https://www.flickr.com/photos/henleywhiteswan/7752523264/', label: 'View on Flickr' }, image: pint1963, imageAlt: 'A customer enjoying a pint inside the White Swan in 1963', credit: 'Photo: “White-Swan-1963”, on Flickr', creditHref: 'https://www.flickr.com/photos/henleywhiteswan/7752523264/'},
       // HOTEL: "For a short time in the 1950s Cygnets Bar at The White Swan was a
       // Children's Bar." Context: the Children Act 1908 barred children from the bars of
       // pubs (Wikipedia, Children Act 1908).
@@ -269,15 +270,15 @@ export const eras = [
         afterAlt: 'The same view of the Market Cross and the timber-framed building on High Street today',
         caption: 'Drag the handle to compare the third photograph with the same spot on High Street today.',
       } },
-      { year: 'Undated', kind: 'Documented', title: 'A real photo postcard', text: 'The White Swan Hotel on an early photographic postcard.', body: '', image: postcardUndated, credit: 'Real photo postcard' },
-      { year: 'Pre-1914', kind: 'Documented', title: 'Wish you were here', text: 'The Swan on a postcard from before the First World War.', body: '', image: postcard1914, credit: 'Real photo postcard, before 1914' },
+      { year: 'Undated', kind: 'Documented', title: 'A real photo postcard', text: 'The White Swan Hotel on an early photographic postcard.', body: '', image: postcardUndated, imageAlt: 'An early photographic postcard of the White Swan Hotel', credit: 'Real photo postcard' },
+      { year: 'Pre-1914', kind: 'Documented', title: 'Wish you were here', text: 'The Swan on a postcard from before the First World War.', body: '', image: postcard1914, imageAlt: 'A postcard of the White Swan Hotel from before 1914', credit: 'Real photo postcard, before 1914' },
       // Station: Henley-in-Arden station opened with the North Warwickshire Line,
       // passengers from 1 July 1908 (Wikipedia). Path: Hotel.
       { year: '1908', kind: 'Hotel history', title: 'A walk to the railway', text: 'The path beside the hotel through to the railway was made in 1908, the year Henley’s new station opened on the North Warwickshire Line. The station is still only a short walk away.', body: '' },
       // HHC, week 35: "Prior to 1903 the magistrates of the Henley Petty Sessional
       // Division sat at the White Swan." Courthouse opened 26 Aug 1903.
       { year: '1903', kind: 'Documented', title: 'The court moves out', text: 'Until 1903, the local magistrates held their petty sessions at the White Swan, trying the lesser cases for the Henley district. On 26 August 1903 Henley’s new Courthouse opened, and the court moved there.', body: '', source: 'Henley-in-Arden Heritage Centre' },
-      { year: 'c.1890–1910', kind: 'Documented', title: 'Projected on glass', text: 'The White Swan on a magic lantern slide, made to be shown on a screen by lamplight.', body: '', image: lantern, credit: 'Magic lantern slide, c.1890 to 1910' },
+      { year: 'c.1890–1910', kind: 'Documented', title: 'Projected on glass', text: 'The White Swan on a magic lantern slide, made to be shown on a screen by lamplight.', body: '', image: lantern, imageAlt: 'The White Swan on a magic lantern slide from around 1890 to 1910', credit: 'Magic lantern slide, c.1890 to 1910' },
     ],
   },
   {
@@ -313,7 +314,7 @@ export const eras = [
       // HHC, week 25: Birmingham to Stratford turnpike trust first met 20 June 1726; at
       // the peak of the coaching age seven coaches a day passed through Henley; the trust
       // folded in 1872. Staging post: Hotel. Photo: Elliott Brown, CC BY 2.0.
-      { year: '1726', kind: 'Documented', title: 'Coaches at the gate', text: 'In 1726 a turnpike trust was set up to look after the road from Birmingham to Stratford, which runs through Henley and had been described as “ruinous and bad”. At the height of the coaching age, seven coaches a day passed through the town.', body: 'The Swan’s history says it was a well-known 30-mile staging post on the route between Lichfield and London, where coaches stopped to change horses. The wide gateway on the High Street, known as the coach entrance, is still there today.', look: 'The old coach entrance on the High Street', image: coach2010, credit: 'The coach entrance in 2010. Elliott Brown, CC BY 2.0', creditHref: 'https://commons.wikimedia.org/wiki/File:The_White_Swan_Henley-in-Arden_(4435855095).jpg', source: 'Henley-in-Arden Heritage Centre; the Swan’s own history' },
+      { year: '1726', kind: 'Documented', title: 'Coaches at the gate', text: 'In 1726 a turnpike trust was set up to look after the road from Birmingham to Stratford, which runs through Henley and had been described as “ruinous and bad”. At the height of the coaching age, seven coaches a day passed through the town.', body: 'The Swan’s history says it was a well-known 30-mile staging post on the route between Lichfield and London, where coaches stopped to change horses. The wide gateway on the High Street, known as the coach entrance, is still there today.', look: 'The old coach entrance on the High Street', image: coach2010, imageAlt: 'The old coach entrance at the White Swan in 2010', credit: 'The coach entrance in 2010. Elliott Brown, CC BY 2.0', creditHref: 'https://commons.wikimedia.org/wiki/File:The_White_Swan_Henley-in-Arden_(4435855095).jpg', source: 'Henley-in-Arden Heritage Centre; the Swan’s own history' },
       // TRADITION. Poem: William Shenstone (1714 to 1763), "Written at an Inn at
       // Henley"; last stanza as quoted by Boswell. The poem names only "Henley"; the Red
       // Lion at Henley-on-Thames claims it too, and VCH calls the Henley-in-Arden

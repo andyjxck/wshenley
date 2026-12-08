@@ -138,7 +138,7 @@ function businessFacts(m, published, description) {
   const heroPhoto = (published.photos || {})['home.hero']
   const heroSrc = Array.isArray(heroPhoto) && heroPhoto[0] && /^https:\/\//.test(heroPhoto[0].url || heroPhoto[0].src || '')
     ? (heroPhoto[0].url || heroPhoto[0].src)
-    : (/^\/assets\//.test(m.hero.image) ? SITE + m.hero.image : '')
+    : (/^\/assets\//.test(m.hero.evergreenImage || m.hero.image) ? SITE + (m.hero.evergreenImage || m.hero.image) : '')
   const termText = terms.map((t) => t.text).join(' ')
   const https = (u) => (/^https:\/\//.test(u || '') ? u : '')
   return {

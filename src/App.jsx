@@ -240,7 +240,7 @@ const EAT_PHOTOS = [{ src: food.image, alt: food.alt }]
 const linkProps = (href) => {
   const h = safeLinkHref(href)
   if (!h) return {}
-  return /^https?:/i.test(h) ? { href: h, target: '_blank', rel: 'noreferrer' } : { href: h }
+  return /^https?:/i.test(h) || /\.(png|jpe?g|webp|pdf)([?#].*)?$/i.test(h) ? { href: h, target: '_blank', rel: 'noreferrer' } : { href: h }
 }
 
 function Eat() {
@@ -424,7 +424,7 @@ function Entry({ e, index }) {
   const editing = !!(editor && editor.editing)
   const own = content.photos[k]
   const changed = Array.isArray(own) && own.length > 0
-  const builtIn = e.image ? [{ src: e.image, alt: e.title }] : e.images ? e.images.map((p) => ({ src: p.image, alt: p.alt })) : []
+  const builtIn = e.image ? [{ src: e.image, alt: e.imageAlt || e.title }] : e.images ? e.images.map((p) => ({ src: p.image, alt: p.alt })) : []
   const photos = usePhotos(k, builtIn)
   const [slide, setSlide] = useState(0)
   const grade = { filter: gradeFor(age) }
