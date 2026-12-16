@@ -6,6 +6,7 @@ import RoomCards from './RoomCards.jsx'
 import { useLiveAvailability, shortDate } from './liveAvailability.js'
 import WeekCalendar from './WeekCalendar.jsx'
 import EventCards from './EventCards.jsx'
+import { useEventsFeed, posterEvents, eventWhen, showEventCard } from './useEventsFeed.js'
 import { useTimeTravel, useReveal } from './useTimeTravel.js'
 import { agesFor, gradeFor } from './ageing.js'
 import EnquiryForm from './EnquiryForm.jsx'
@@ -299,10 +300,23 @@ const WHATS_PHOTOS = [{ src: whatsOn.image, alt: '' }]
 
 function WhatsOn() {
   const photos = usePhotos('home.whatson', WHATS_PHOTOS)
+  const feed = useEventsFeed()
+  const next = posterEvents(feed)[0]
   return (
     <section className="whats-on" id="whats-on">
       <Slideshow photos={photos} imgClass="whats-img" label="Photos of the bar" />
       <PhotoEditButton k="home.whatson" fallback={WHATS_PHOTOS} label="Edit background photos" />
+      {next && (
+        <div className="whats-spot">
+          <div className="wrap">
+            <button type="button" className="whats-next" onClick={() => showEventCard(next.id)}>
+              <span className="whats-next-eyebrow">What’s on next</span>
+              <strong className="whats-next-title">{next.title}</strong>
+              <span className="whats-next-when">{eventWhen(next)}</span>
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

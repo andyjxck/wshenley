@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useEventsFeed, posterEvents, timeLabel, SHOW_EVENT_CARD, eventCardId } from './useEventsFeed.js'
+import { useEventsFeed, posterEvents, eventWhen, eventDayLabel, SHOW_EVENT_CARD, eventCardId } from './useEventsFeed.js'
 import { useContact } from './editables.js'
 import { Edit } from './site.jsx'
 
@@ -8,10 +8,6 @@ const PHONE_ICON = (
     <path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
   </svg>
 )
-
-const dayLabel = (e) => (e.repeat === 'weekly'
-  ? `Every ${e.on.toLocaleDateString('en-GB', { weekday: 'long' })}`
-  : e.on.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))
 
 function EventCard({ ev }) {
   const [flipped, setFlipped] = useState(false)
@@ -33,19 +29,20 @@ function EventCard({ ev }) {
     if (e.target !== e.currentTarget) return
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip() }
   }
-  const when = [dayLabel(ev), timeLabel(ev)].filter(Boolean).join(' · ')
+  const when = eventWhen(ev)
   return (
     <div className={`flip-card event-card reveal${flipped ? ' is-flipped' : ''}`} id={eventCardId(ev.id)} ref={ref}>
       <div className={`flip-inner${flipped ? ' flipped' : ''}`}>
-        <div className="flip-face flip-front" role="button" tabIndex={flipped ? -1 : 0} aria-label={`${ev.title}, show details`} onClick={onFront} onKeyDown={onKey} aria-hidden={flipped}>
+        <div className="flip-face flip-front event-front" role="button" tabIndex={flipped ? -1 : 0} aria-label={`${ev.title}, show details`} onClick={onFront} onKeyDown={onKey} aria-hidden={flipped}>
           <img src={ev.posterUrl} alt={`Poster for ${ev.title}`} loading="lazy" />
-          <div className="flip-name">
+          <span className="event-date">{eventDayLabel(ev)}</span>
+          <div className="flip-name event-name">
             <h3>{ev.title}</h3>
             <span className="flip-hint">Details</span>
           </div>
         </div>
-        <div className="flip-face flip-back" aria-hidden={!flipped} onClick={flip}>
-          <div className="flip-back-top">
+        <div className="flip-face flip-back" aria-hidden={!flipped}>
+          <div className="flip-back-top event-back-top">
             <h3>{ev.title}</h3>
             <p className="flip-sleeps event-when">{when}</p>
           </div>
@@ -56,11 +53,11 @@ function EventCard({ ev }) {
           </div>
           <div className="flip-actions">
             {ev.price && (
-              <a className="pill dark event-phone" href={contact.phoneHref} tabIndex={flipped ? 0 : -1} onClick={(e) => e.stopPropagation()} aria-label={`Call about ${ev.title}: ${ev.price}`}>
+              <a className="pill event-phone" href={contact.phoneHref} tabIndex={flipped ? 0 : -1} onClick={(e) => e.stopPropagation()} aria-label={`Call about ${ev.title}: ${ev.price}`}>
                 {PHONE_ICON}<span>{ev.price}</span>
               </a>
             )}
-            <button className="flip-back-btn" tabIndex={flipped ? 0 : -1} onClick={(e) => { e.stopPropagation(); flip() }}>Back</button>
+            <button className="flip-back-btn event-back-btn" tabIndex={flipped ? 0 : -1} onClick={(e) => { e.stopPropagation(); flip() }}>Back</button>
           </div>
         </div>
       </div>

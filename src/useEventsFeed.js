@@ -52,6 +52,17 @@ export function posterEvents(feed, days = 7, today = new Date()) {
   return out
 }
 
+// "Every Monday" for weekly events, "Mon 21 Dec" for one-offs — used on cards and the spotlight.
+export function eventDayLabel(e) {
+  return e.repeat === 'weekly'
+    ? `Every ${e.on.toLocaleDateString('en-GB', { weekday: 'long' })}`
+    : e.on.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+}
+
+export function eventWhen(e) {
+  return [eventDayLabel(e), timeLabel(e)].filter(Boolean).join(' · ')
+}
+
 // The week calendar asks a card to flip open and scroll into view with this event.
 export const SHOW_EVENT_CARD = 'ws:show-event-card'
 export const eventCardId = (id) => `event-card-${id}`
