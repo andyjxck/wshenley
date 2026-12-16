@@ -18,16 +18,19 @@ import { sanitizeHtml, escapeHtml, hasBlocks, safeHref } from './richText.js'
 import { titleCase } from './titleCase.js'
 
 const CACHE_KEY = 'ws-site-published-v1'
-export const HOME_SECTIONS = ['stay', 'eat', 'whatson', 'events', 'hire', 'visit']
+export const HOME_SECTIONS = ['stay', 'eat', 'events', 'whatson', 'hire', 'visit']
 export const SECTION_NAMES = { stay: 'Stay (rooms and booking)', eat: 'Eat & drink', whatson: 'What’s on', events: 'Events (what’s on cards)', hire: 'Private hire (enquiry form)', visit: 'Find us (address, opening times, nearby)' }
 
 // Turns any stored order into a full, valid one: unknown names dropped, repeats removed, an old
 // order (no 'visit') gets Find us right after Private hire, and anything still missing goes at the end.
 export function normalizeOrder(list) {
   if (!Array.isArray(list)) return null
-  const seen = [...new Set(list.filter((s) => HOME_SECTIONS.includes(s)))]
+  let seen = [...new Set(list.filter((s) => HOME_SECTIONS.includes(s)))]
   if (!seen.length) return null
-  if (!seen.includes('events') && seen.includes('whatson')) seen.splice(seen.indexOf('whatson') + 1, 0, 'events')
+  if (seen.includes('whatson')) {
+    seen = seen.filter((s) => s !== 'events')
+    seen.splice(seen.indexOf('whatson'), 0, 'events')
+  }
   if (!seen.includes('visit') && seen.includes('hire')) seen.splice(seen.indexOf('hire') + 1, 0, 'visit')
   return [...new Set([...seen, ...HOME_SECTIONS])]
 }
