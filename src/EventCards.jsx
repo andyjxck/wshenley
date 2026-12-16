@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useEventsFeed, posterEvents, eventWhen, eventDayLabel, SHOW_EVENT_CARD, eventCardId } from './useEventsFeed.js'
+import { useEventsFeed, posterEvents, timeLabel, eventDayLabel, SHOW_EVENT_CARD, eventCardId } from './useEventsFeed.js'
 import { useContact } from './editables.js'
 import { Edit } from './site.jsx'
 
@@ -29,7 +29,6 @@ export function EventCard({ ev, spot }) {
     if (e.target !== e.currentTarget) return
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip() }
   }
-  const when = eventWhen(ev)
   return (
     <div className={`flip-card event-card${spot ? ' event-spot' : ''} reveal${flipped ? ' is-flipped' : ''}`} id={eventCardId(ev.id)} ref={ref}>
       <div className={`flip-inner${flipped ? ' flipped' : ''}`}>
@@ -42,19 +41,23 @@ export function EventCard({ ev, spot }) {
           </div>
         </div>
         <div className="flip-face flip-back" aria-hidden={!flipped}>
-          <div className="flip-back-top event-back-top">
+          <div className="event-back-head">
+            <span className="event-back-date">{eventDayLabel(ev)}</span>
             <h3>{ev.title}</h3>
-            <p className="flip-sleeps event-when">{when}</p>
+            <p className="event-back-when">{[timeLabel(ev), ev.room].filter(Boolean).join(' · ')}</p>
           </div>
-          <div className="flip-body">
-            {ev.room && <p className="event-room">{ev.room}</p>}
+          <div className="flip-body event-back-body">
             {ev.price && <p className="event-price">{ev.price}</p>}
-            {ev.description && <p className="flip-text">{ev.description}</p>}
+            {ev.description && (
+              <div className="event-desc">
+                {ev.description.split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => <p key={i}>{l}</p>)}
+              </div>
+            )}
           </div>
           <div className="flip-actions">
             {ev.price && (
               <a className="pill event-phone" href={contact.phoneHref} tabIndex={flipped ? 0 : -1} onClick={(e) => e.stopPropagation()} aria-label={`Call about ${ev.title}: ${ev.price}`}>
-                {PHONE_ICON}<span>{ev.price}</span>
+                {PHONE_ICON}<span>{contact.phone}</span>
               </a>
             )}
             <button className="flip-back-btn event-back-btn" tabIndex={flipped ? 0 : -1} onClick={(e) => { e.stopPropagation(); flip() }}>Back</button>
