@@ -401,6 +401,17 @@ html[data-page="history"] .christmas-season .christmas-snow i {
    Same flip mechanic as the rooms, different look: taller cards, a date badge
    over the poster, serif title, and a dark "bill of the night" back. */
 .events .flip-grid { margin-bottom: 30px; }
+/* Centre orphan cards on the last row (the rooms grid is untouched). */
+@media (min-width: 721px) {
+  .events .flip-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 44px 0 30px; }
+  .events .flip-grid .event-card { flex: 0 0 calc(25% - 12px); }
+}
+@media (min-width: 721px) and (max-width: 1240px) {
+  .events .flip-grid .event-card { flex-basis: calc(33.3333% - 10.6667px); }
+}
+@media (min-width: 721px) and (max-width: 1080px) {
+  .events .flip-grid .event-card { flex-basis: calc(50% - 8px); }
+}
 .event-card { aspect-ratio: 4 / 5; }
 .event-card .flip-face { border-radius: 20px; }
 .event-front { box-shadow: 0 18px 40px -26px rgba(30,20,10,.45), 0 0 0 1px rgba(231,189,105,.45); background: #191410; }
