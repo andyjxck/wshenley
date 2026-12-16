@@ -1,6 +1,6 @@
 import React from 'react'
 import { events } from './content.js'
-import { useEventsFeed, happensOn, timeLabel } from './useEventsFeed.js'
+import { useEventsFeed, happensOn, timeLabel, posterEvents, showEventCard } from './useEventsFeed.js'
 import { Edit, useTextValue, useSite } from './site.jsx'
 
 // Shows the current week, Monday to Sunday. Events come from Firestore (public/events, the
@@ -8,7 +8,7 @@ import { Edit, useTextValue, useSite } from './site.jsx'
 const KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
-function thisWeek(feed, today = new Date(), offset = 0) {
+function thisWeek(feed, cardIds, today = new Date(), offset = 0) {
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate())
   start.setDate(start.getDate() - ((start.getDay() + 6) % 7)) // back to Monday
   start.setDate(start.getDate() + offset * 7)
@@ -16,7 +16,7 @@ function thisWeek(feed, today = new Date(), offset = 0) {
     const d = new Date(start)
     d.setDate(start.getDate() + i)
     const list = feed
-      ? feed.filter((e) => happensOn(e, d)).map((e) => ({ title: e.title, time: timeLabel(e), note: e.description }))
+      ? feed.filter((e) => happensOn(e, d)).map((e) => ({ id: e.id, title: e.title, time: timeLabel(e), note: e.description, hasCard: cardIds.has(e.id) }))
       : [
           ...events.weekly.filter((e) => e.day === key),
           ...events.oneOff.filter((e) => e.date === iso(d)),
@@ -36,7 +36,8 @@ export default function WeekCalendar() {
   const [offset, setOffset] = React.useState(0) 
   // Not in the build-time copy of the page (scripts/prerender.mjs): its dates would go stale.
   if (typeof window === 'undefined') return null
-  const days = thisWeek(feed, new Date(), offset)
+  const cardIds = new Set(posterEvents(feed).map((e) => e.id))
+  const days = thisWeek(feed, cardIds, new Date(), offset)
   const first = days[0].d, last = days[6].d
   const range = first.getMonth() === last.getMonth()
     ? `${first.getDate()} to ${fmt(last, { day: 'numeric', month: 'long' })}`
@@ -63,7 +64,12 @@ export default function WeekCalendar() {
               {today && (editor && editor.editing ? <Edit k="week.today" as="em" plain>Today</Edit> : <em>{todayWord}</em>)}
             </div>
             <div className="week-events">
-              {list.length ? list.map((e, i) => (
+              {list.length ? list.map((e, i) => e.hasCard ? (
+                <button type="button" className="week-event week-event-link" key={i} onClick={() => showEventCard(e.id)}>
+                  <strong>{e.title}</strong>
+                  {(e.note || e.time) && <small>{[e.note, e.time].filter(Boolean).join(' · ')}</small>}
+                </button>
+              ) : (
                 <div className="week-event" key={i}>
                   <strong>{e.title}</strong>
                   {(e.note || e.time) && <small>{[e.note, e.time].filter(Boolean).join(' · ')}</small>}

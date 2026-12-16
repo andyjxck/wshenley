@@ -37,3 +37,24 @@ export function timeLabel(e) {
   }
   return e.start ? (e.end ? `${t(e.start)}–${t(e.end)}` : t(e.start)) : ''
 }
+
+// Poster cards on the homepage: feed events that have a poster and happen in the next `days` days.
+// Each result carries `on`, the first matching date, for the back-of-card label.
+export function posterEvents(feed, days = 7, today = new Date()) {
+  if (!feed) return []
+  const out = []
+  for (let i = 0; i < days; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)
+    for (const e of feed) {
+      if (e.posterUrl && happensOn(e, d) && !out.some((x) => x.id === e.id)) out.push({ ...e, on: d })
+    }
+  }
+  return out
+}
+
+// The week calendar asks a card to flip open and scroll into view with this event.
+export const SHOW_EVENT_CARD = 'ws:show-event-card'
+export const eventCardId = (id) => `event-card-${id}`
+export function showEventCard(id) {
+  window.dispatchEvent(new CustomEvent(SHOW_EVENT_CARD, { detail: id }))
+}

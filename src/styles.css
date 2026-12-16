@@ -396,6 +396,14 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .flip-status.free { color: var(--ink); }
 .flip-status.free strong { color: var(--accent); }
 .flip-back-btn { background: none; border: 0; padding: 10px 6px; font: 600 .85rem/1 var(--sans); color: var(--muted); cursor: pointer; }
+
+/* ---------- Events: poster flip cards (What's on) ---------- */
+.events .flip-grid { margin-bottom: 30px; }
+.event-card .flip-front img { width: 100%; height: 100%; object-fit: cover; }
+.event-room { margin: 0 0 8px; font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.event-price { margin: 0 0 10px; font: 600 1rem/1.3 var(--sans); color: var(--ink, #2a241e); }
+.event-phone { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.event-phone svg { width: 17px; height: 17px; flex: none; }
 .rooms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 60px; }
 .room { background: var(--paper); border-radius: 14px; padding: 24px; box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; }
 .room-top { margin-bottom: 12px; }
@@ -422,7 +430,7 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .drink h3 { margin-bottom: 10px; }
 .drink p { color: var(--muted); }
 
-.whats-on { position: relative; clip-path: inset(0); color: #fff; padding: clamp(120px, 18vw, 220px) 0; overflow: hidden; background: #1c1814; }
+.whats-on { position: relative; clip-path: inset(0); color: #fff; padding: clamp(72px, 11vw, 140px) 0; overflow: hidden; background: #1c1814; }
 .whats-on > img, .whats-on .whats-img { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; filter: blur(6px); transform: scale(1.08); }
 .whats-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,10,8,.85), rgba(12,10,8,.35)); }
 .christmas-season .whats-on > img, .christmas-season .whats-on .whats-img { filter: blur(1.5px); transform: scale(1.025); }
@@ -445,6 +453,9 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .week-event { padding: 8px 10px; border-radius: 10px; background: #f1d9b5; color: #241c14; }
 .week-event strong { display: block; font: 600 .92rem/1.2 var(--sans); }
 .week-event small { display: block; margin-top: 2px; font-size: .78rem; opacity: .75; }
+.week-event-link { display: block; width: 100%; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.week-event-link:hover strong { text-decoration: underline; }
+.week-event-link:focus-visible { outline: 2px solid #f1d9b5; outline-offset: 2px; }
 .week-none { font-size: .78rem; color: rgba(255,255,255,.35); }
 
 #hire .lead { margin-bottom: 32px; }

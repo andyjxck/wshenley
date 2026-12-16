@@ -5,6 +5,7 @@ import BookingWidget from './BookingWidget.jsx'
 import RoomCards from './RoomCards.jsx'
 import { useLiveAvailability, shortDate } from './liveAvailability.js'
 import WeekCalendar from './WeekCalendar.jsx'
+import EventCards from './EventCards.jsx'
 import { useTimeTravel, useReveal } from './useTimeTravel.js'
 import { agesFor, gradeFor } from './ageing.js'
 import EnquiryForm from './EnquiryForm.jsx'
@@ -292,25 +293,16 @@ function Eat() {
   )
 }
 
-// The bar photo stays put behind the section (like the hero) while the words scroll over it.
+// The bar photo stays put behind the section (like the hero) while the page scrolls over it.
+// The copy that used to sit on it moved to the events cards below (EventCards).
 const WHATS_PHOTOS = [{ src: whatsOn.image, alt: '' }]
 
 function WhatsOn() {
   const photos = usePhotos('home.whatson', WHATS_PHOTOS)
-  const contact = useContact()
   return (
     <section className="whats-on" id="whats-on">
       <Slideshow photos={photos} imgClass="whats-img" label="Photos of the bar" />
-      <div className="whats-shade" />
-      <div className="wrap whats-copy">
-        <PhotoEditButton k="home.whatson" fallback={WHATS_PHOTOS} label="Edit background photos" />
-        <Edit k="home.whatson.eyebrow" className="eyebrow reveal" plain>What’s on</Edit>
-        <Edit k="home.whatson.heading" as="h2" className="reveal" heading lines>{whatsOn.headline}</Edit>
-        <Edit k="home.whatson.text" className="lead reveal" rich>{whatsOn.text}</Edit>
-        <div className="reveal whats-cta">
-          <EditLink k="home.whatson.cta" className="pill light" href={safeLinkHref(contact.instagram) || '#whats-on'}>See this week on Instagram</EditLink>
-        </div>
-      </div>
+      <PhotoEditButton k="home.whatson" fallback={WHATS_PHOTOS} label="Edit background photos" />
     </section>
   )
 }
@@ -585,7 +577,7 @@ function MobileBar() {
   )
 }
 
-const SECTIONS = { stay: Stay, eat: Eat, whatson: WhatsOn, hire: PrivateHire, visit: FindUs }
+const SECTIONS = { stay: Stay, eat: Eat, whatson: WhatsOn, events: EventCards, hire: PrivateHire, visit: FindUs }
 
 function HomeSections() {
   const order = useOrder()
