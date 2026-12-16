@@ -79,7 +79,6 @@ export default function EventCards() {
   return (
     <section className="section events" id="events">
       <div className="wrap">
-        <Edit k="home.events.eyebrow" className="eyebrow reveal" plain>What’s on</Edit>
         <Edit k="home.events.heading" as="h2" className="reveal" heading>Upcoming events</Edit>
         <div className="flip-grid">
           {events.map((e) => <EventCard key={e.id} ev={e} />)}
