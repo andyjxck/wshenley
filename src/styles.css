@@ -410,26 +410,21 @@ html[data-page="history"] .christmas-season .christmas-snow i {
   background-blend-mode: normal, normal;
   background-size: auto, 1150px;
 }
-.events .flip-grid { margin-bottom: 30px; position: relative; padding-top: 48px; }
-.events .flip-grid::before {
-  content: '';
-  position: absolute;
-  top: 14px;
-  left: -8px;
-  right: -8px;
-  height: 9px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #54432c, #2c2214);
-  box-shadow: 0 3px 7px rgba(0, 0, 0, .35);
+/* Two even rows on desktop (JS splits 4+ cards); one swipeable line on
+   mobile where both rows merge back into a single strip. */
+.events .flip-grid {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin: 34px 0 30px;
+  padding-top: 14px;
 }
-/* One line: every poster hangs in a single row, shrinking to fit. */
-@media (min-width: 721px) {
-  .events .flip-grid { display: flex; gap: 26px; margin: 44px 0 30px; }
-  .events .flip-grid .event-card { flex: 1 1 0; min-width: 0; }
-}
+.events .flip-grid .event-card { flex: 1 1 0; max-width: 380px; min-width: 0; }
+.events .event-row-lower { transform: translateY(24px); margin-bottom: 54px; }
 @media (max-width: 720px) {
-  .events .flip-grid { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 8px; margin: 34px 0 26px; scroll-snap-type: x proximity; }
-  .events .flip-grid .event-card { flex: 0 0 min(64vw, 270px); scroll-snap-align: start; }
+  .events .event-rows { display: flex; gap: 18px; overflow-x: auto; padding: 10px 0 8px; margin-top: 34px; scroll-snap-type: x proximity; }
+  .events .event-row { display: contents; }
+  .events .event-row .event-card { flex: 0 0 min(64vw, 270px); max-width: none; scroll-snap-align: start; }
 }
 .events .flip-grid .event-card { transition: transform .35s var(--ease); }
 .events .flip-grid .event-card:nth-child(4n + 1) { transform: rotate(-1.1deg); }
@@ -439,16 +434,18 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .events .flip-grid .event-card:hover { transform: rotate(0deg); }
 .event-card { aspect-ratio: 4 / 5; position: relative; }
 .event-card .flip-face { border-radius: 3px; }
-/* Hanging wire: a V-strand from the rail down to the frame's top edge. */
+/* Nail: a brass pin head holding the frame to the wall. */
 .event-card::before {
   content: '';
   position: absolute;
-  top: -32px;
+  top: -7px;
   left: 50%;
-  width: 62%;
-  height: 32px;
+  width: 10px;
+  height: 10px;
   transform: translateX(-50%);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 32'%3E%3Cpath d='M6 30 L50 8 L94 30' stroke='%23241810' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='7' r='2.4' fill='%23241810'/%3E%3C/svg%3E") no-repeat center top / 100% 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8a6a3c, #2a1d10 75%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .45), inset 0 -1px 2px rgba(0, 0, 0, .5);
   pointer-events: none;
 }
 /* Frame moulding: dark oak timber, shared by both faces. */
@@ -513,24 +510,10 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .whats-spot { display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .whats-spot-title {
   margin: 0;
-  position: relative;
-  padding-bottom: 30px;
   font: italic 500 clamp(1.7rem, 4.5vw, 2.6rem)/1.1 var(--serif);
   color: #f6e2c2;
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
   text-align: center;
-}
-.whats-spot-title::after {
-  content: '';
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  width: min(300px, 76vw);
-  height: 7px;
-  transform: translateX(-50%);
-  border-radius: 2px;
-  background: linear-gradient(180deg, #54432c, #2c2214);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, .35);
 }
 .whats-spot-cards { display: flex; justify-content: center; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
 .event-spot { width: min(300px, 76vw); margin: 0; flex: none; }

@@ -76,12 +76,19 @@ export default function EventCards() {
   const feed = useEventsFeed()
   const events = spotlightSplit(feed).rest
   if (typeof window === 'undefined' || !events.length) return null
+  // Four or more posters hang as two even rows; fewer stay on one line.
+  const mid = Math.ceil(events.length / 2)
+  const rows = events.length >= 4 ? [events.slice(0, mid), events.slice(mid)] : [events]
   return (
     <section className="section events" id="events">
       <div className="wrap">
         <Edit k="home.events.heading" as="h2" className="reveal" heading>Upcoming events</Edit>
-        <div className="flip-grid">
-          {events.map((e) => <EventCard key={e.id} ev={e} />)}
+        <div className="event-rows">
+          {rows.map((row, ri) => (
+            <div className={`flip-grid event-row${ri ? ' event-row-lower' : ''}`} key={ri}>
+              {row.map((e) => <EventCard key={e.id} ev={e} />)}
+            </div>
+          ))}
         </div>
       </div>
     </section>
