@@ -449,11 +449,14 @@ html[data-page="history"] .christmas-season .christmas-snow i {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #f2ebd8;
-  padding: 14px;
-  box-shadow: inset 0 0 0 1px rgba(58, 38, 20, .4), inset 0 2px 6px rgba(58, 38, 20, .18);
+  padding: 4px;
 }
-.event-mat-back { padding: 17px 17px 15px; box-shadow: inset 0 0 0 1px rgba(58, 38, 20, .4), inset 0 2px 6px rgba(58, 38, 20, .18); overflow: hidden; }
+.event-mat-back {
+  padding: 17px 17px 15px;
+  background: #f2ebd8;
+  box-shadow: inset 0 0 0 1px rgba(58, 38, 20, .4), inset 0 2px 6px rgba(58, 38, 20, .18);
+  overflow: hidden;
+}
 .event-photo {
   flex: 1;
   min-height: 0;
@@ -465,7 +468,7 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .event-front:hover .event-photo img { transform: scale(1.04); }
 /* Spotlight frame: thicker moulding with an inner gilt line — the grand one. */
 .event-spot .flip-face { padding: 16px; }
-.event-spot .event-mat { padding: 18px; }
+.event-spot .event-mat { padding: 6px; }
 .event-spot .event-mat-back { padding: 21px 21px 18px; }
 .event-spot .event-front, .event-spot .flip-back {
   box-shadow: 0 0 0 1px rgba(231, 189, 105, .55), inset 0 0 0 2px rgba(231, 189, 105, .26), inset 0 1px 0 rgba(255, 220, 160, .16), 0 44px 70px -24px rgba(8, 5, 2, .65);
