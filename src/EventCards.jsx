@@ -33,7 +33,9 @@ export function EventCard({ ev, spot }) {
     <div className={`flip-card event-card${spot ? ' event-spot' : ''}${flipped ? ' is-flipped' : ''}`} id={eventCardId(ev.id)} ref={ref}>
       <div className={`flip-inner${flipped ? ' flipped' : ''}`}>
         <div className="flip-face flip-front event-front" role="button" tabIndex={flipped ? -1 : 0} aria-label={`${ev.title}, show details`} onClick={onFront} onKeyDown={onKey} aria-hidden={flipped}>
-          <img src={ev.posterUrl} alt={`Poster for ${ev.title}`} loading="lazy" />
+          <div className="event-photo">
+            <img src={ev.posterUrl} alt={`Poster for ${ev.title}`} loading="lazy" />
+          </div>
           <span className="event-date">{eventDayLabel(ev)}</span>
           <div className="flip-name event-name">
             <h3>{ev.title}</h3>
