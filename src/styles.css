@@ -398,9 +398,16 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .flip-back-btn { background: none; border: 0; padding: 10px 6px; font: 600 .85rem/1 var(--sans); color: var(--muted); cursor: pointer; }
 
 /* ---------- Events: poster flip cards (What's on) ----------
-   Timber-framed prints hanging from a picture rail: dark oak frame with
-   grain, cream mat, glass-sheen photo up front; the same frame around a
-   cream placard on the back. The spotlight gets a grander frame. */
+   The section is a plaster wall; timber-framed prints hang from a rail:
+   dark oak frame, poster edge-to-edge up front, cream placard on the
+   back. The spotlight gets a grander frame. */
+.events {
+  background-color: #e9e0cf;
+  background-image:
+    linear-gradient(rgba(233, 224, 207, .55), rgba(233, 224, 207, .55)),
+    url('./assets/wall-plaster.jpg');
+  background-size: auto, 900px;
+}
 .events .flip-grid { margin-bottom: 30px; position: relative; padding-top: 48px; }
 .events .flip-grid::before {
   content: '';
