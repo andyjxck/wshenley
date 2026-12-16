@@ -16,7 +16,7 @@ function thisWeek(feed, cardIds, today = new Date(), offset = 0) {
     const d = new Date(start)
     d.setDate(start.getDate() + i)
     const list = feed
-      ? feed.filter((e) => happensOn(e, d)).map((e) => ({ id: e.id, title: e.title, time: timeLabel(e), note: e.description, hasCard: cardIds.has(e.id) }))
+      ? feed.filter((e) => happensOn(e, d)).map((e) => ({ id: e.id, title: e.title, time: timeLabel(e), hasCard: cardIds.has(e.id) }))
       : [
           ...events.weekly.filter((e) => e.day === key),
           ...events.oneOff.filter((e) => e.date === iso(d)),
