@@ -398,84 +398,41 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .flip-back-btn { background: none; border: 0; padding: 10px 6px; font: 600 .85rem/1 var(--sans); color: var(--muted); cursor: pointer; }
 
 /* ---------- Events: poster flip cards (What's on) ----------
-   Same flip mechanic as the rooms, different look: premium framed prints on a
-   gallery-wall board up front, a museum-placard details card on the back. */
+   Same flip mechanic as the rooms, different look: taller cards, a date badge
+   over the poster, serif title, and a dark "bill of the night" back. */
 .events .flip-grid { margin-bottom: 30px; }
 /* Centre orphan cards on the last row (the rooms grid is untouched). */
 @media (min-width: 721px) {
-  .events .flip-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin: 44px 0 30px; }
-  .events .flip-grid .event-card { flex: 0 0 calc(25% - 16.5px); }
+  .events .flip-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 44px 0 30px; }
+  .events .flip-grid .event-card { flex: 0 0 calc(25% - 12px); }
 }
 @media (min-width: 721px) and (max-width: 1240px) {
-  .events .flip-grid .event-card { flex-basis: calc(33.3333% - 14.6667px); }
+  .events .flip-grid .event-card { flex-basis: calc(33.3333% - 10.6667px); }
 }
 @media (min-width: 721px) and (max-width: 1080px) {
-  .events .flip-grid .event-card { flex-basis: calc(50% - 11px); }
-}
-/* The board: a deep green gallery wall with a slim gold line inside a wood frame. */
-.events .flip-grid {
-  background:
-    radial-gradient(rgba(255, 255, 255, .035) 1px, transparent 1.4px) 0 0 / 9px 9px,
-    linear-gradient(180deg, #1f3d2c, #172e1f);
-  border: 10px solid #4a3520;
-  border-radius: 8px;
-  padding: 26px;
-  box-shadow: 0 26px 46px -26px rgba(0, 0, 0, .6), inset 0 0 0 1px #caa96b;
+  .events .flip-grid .event-card { flex-basis: calc(50% - 8px); }
 }
 .event-card { aspect-ratio: 4 / 5; }
-.event-card .flip-face { border-radius: 4px; }
-.events .flip-grid .event-card:nth-child(4n + 1) { transform: rotate(-1.5deg); }
-.events .flip-grid .event-card:nth-child(4n + 2) { transform: rotate(1deg); }
-.events .flip-grid .event-card:nth-child(4n + 3) { transform: rotate(-0.8deg); }
-.events .flip-grid .event-card:nth-child(4n + 4) { transform: rotate(1.6deg); }
-.events .flip-grid .event-card { transition: transform .35s var(--ease); }
-.events .flip-grid .event-card:hover { transform: rotate(0deg); }
-/* The frame: wood outer, gold pin-line, cream mat, photo, caption plate. */
-.event-front {
-  display: flex;
-  flex-direction: column;
-  background: #efe4cc;
-  border: 7px solid #4a3520;
-  box-shadow: 0 22px 40px -20px rgba(15, 8, 2, .6), inset 0 0 0 1px #caa96b;
-}
-.event-photo { flex: 1; min-height: 0; margin: 12px 12px 0; overflow: hidden; background: #191410; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
-.event-photo img { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 1.2s var(--ease); }
-.event-front:hover .event-photo img { transform: scale(1.04); }
-.event-name { position: static; display: block; padding: 10px 14px 12px; background: transparent; text-align: center; }
-.event-name h3 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.35rem; line-height: 1.1; color: #3a2c17; }
-.event-name .flip-hint { display: block; margin-top: 4px; color: #8a744e; }
-.event-date { top: 22px; left: 22px; background: #3a2a18; color: #e7bd69; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
-/* The back: a cream museum placard with a gold keyline. */
-.event-card .flip-back {
-  background: #f7f0dd;
-  color: #3a2c17;
-  border: 7px solid #4a3520;
-  box-shadow: 0 22px 40px -20px rgba(15, 8, 2, .6), inset 0 0 0 1px #caa96b;
-  padding: 0;
-}
-.event-back-head { padding: 20px 22px 14px; border-bottom: 1px solid #caa96b; }
-.event-back-date { display: block; font: 600 .62rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #8a6a2f; }
-.event-back-head h3 { margin-top: 9px; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.55rem; line-height: 1.12; color: #2c2113; }
-.event-back-when { margin: 8px 0 0; font-size: .82rem; color: #6f5f45; }
-.event-back-body { padding: 12px 22px 4px; }
-.event-price {
-  display: inline-block;
-  margin: 0 0 10px;
-  padding: 5px 14px;
-  border: 1.5px solid #b98d5f;
-  border-radius: 4px;
-  transform: rotate(-1.5deg);
-  font: 600 1.05rem/1.3 var(--serif);
-  font-style: italic;
-  color: #7a5410;
-}
-.event-desc p { margin: 0 0 9px; font-size: .88rem; line-height: 1.5; color: #4c4030; }
+.event-card .flip-face { border-radius: 20px; }
+.event-front { box-shadow: 0 18px 40px -26px rgba(30,20,10,.45), 0 0 0 1px rgba(231,189,105,.45); background: #191410; }
+.event-front img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.event-date { position: absolute; top: 14px; left: 14px; max-width: calc(100% - 28px); padding: 6px 12px; border-radius: 999px; background: rgba(16,24,19,.88); color: #e7bd69; font: 600 .64rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.event-name { background: rgba(14,22,17,.92); padding: 16px 18px 15px; }
+.event-name h3 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.75rem; line-height: 1.1; }
+.event-card .flip-back { background: linear-gradient(180deg, #1d3a2a, #10241a); color: #f3ecdd; padding: 0; }
+.event-back-head { padding: 20px 20px 14px; border-bottom: 2px dashed rgba(231,189,105,.45); }
+.event-back-date { display: block; font: 600 .62rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #e7bd69; }
+.event-back-head h3 { margin-top: 9px; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.6rem; line-height: 1.12; color: #fffdf9; }
+.event-back-when { margin: 8px 0 0; font-size: .82rem; color: rgba(243,236,221,.75); }
+.event-back-body { padding: 12px 20px 4px; }
+.event-price { margin: 0 0 10px; font: 600 1.1rem/1.3 var(--serif); color: #e7bd69; }
+.event-desc p { margin: 0 0 9px; font-size: .88rem; line-height: 1.5; color: rgba(243,236,221,.85); }
 .event-desc p:last-child { margin-bottom: 0; }
-.event-card .flip-actions { padding: 12px 22px 16px; border-top: 1px solid #e3d3ae; }
-.event-phone { display: flex; align-items: center; justify-content: center; gap: 8px; background: #1d3a2a; color: #e7bd69; }
-.event-phone:hover { background: #27492f; }
-.event-card .flip-back-btn { color: #8a7a5c; }
-.event-card .flip-back-btn:hover { color: #3a2c17; }
+.event-card .flip-actions { padding: 12px 20px 16px; }
+.event-phone { display: flex; align-items: center; justify-content: center; gap: 8px; background: #e7bd69; color: #173d2c; }
+.event-phone:hover { background: #f3d9a4; }
+.event-card .flip-back-btn { color: rgba(243,236,221,.6); }
+.event-card .flip-back-btn:hover { color: #fffdf9; }
 .event-phone svg { width: 17px; height: 17px; flex: none; }
 
 /* ---------- What's on spotlight: the next poster event's flip card on the photo band ---------- */
