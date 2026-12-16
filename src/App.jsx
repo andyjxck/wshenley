@@ -309,7 +309,7 @@ function WhatsOn() {
       <PhotoEditButton k="home.whatson" fallback={WHATS_PHOTOS} label="Edit background photos" />
       {next && (
         <div className="whats-spot">
-          <p className="eyebrow whats-spot-eyebrow">What’s on next</p>
+          <h2 className="whats-spot-title">What’s on next</h2>
           <div className="whats-spot-cards">
             {spot.map((e) => <EventCard key={e.id} ev={e} spot />)}
           </div>
