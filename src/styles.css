@@ -422,16 +422,14 @@ html[data-page="history"] .christmas-season .christmas-snow i {
   background: linear-gradient(180deg, #54432c, #2c2214);
   box-shadow: 0 3px 7px rgba(0, 0, 0, .35);
 }
-/* Centre orphan cards on the last row (the rooms grid is untouched). */
+/* One line: every poster hangs in a single row, shrinking to fit. */
 @media (min-width: 721px) {
-  .events .flip-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; margin: 44px 0 30px; }
-  .events .flip-grid .event-card { flex: 0 0 calc(25% - 19.5px); }
+  .events .flip-grid { display: flex; gap: 26px; margin: 44px 0 30px; }
+  .events .flip-grid .event-card { flex: 1 1 0; min-width: 0; }
 }
-@media (min-width: 721px) and (max-width: 1240px) {
-  .events .flip-grid .event-card { flex-basis: calc(33.3333% - 17.3333px); }
-}
-@media (min-width: 721px) and (max-width: 1080px) {
-  .events .flip-grid .event-card { flex-basis: calc(50% - 13px); }
+@media (max-width: 720px) {
+  .events .flip-grid { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 8px; margin: 34px 0 26px; scroll-snap-type: x proximity; }
+  .events .flip-grid .event-card { flex: 0 0 min(64vw, 270px); scroll-snap-align: start; }
 }
 .events .flip-grid .event-card { transition: transform .35s var(--ease); }
 .events .flip-grid .event-card:nth-child(4n + 1) { transform: rotate(-1.1deg); }
