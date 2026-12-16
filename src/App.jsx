@@ -6,7 +6,7 @@ import RoomCards from './RoomCards.jsx'
 import { useLiveAvailability, shortDate } from './liveAvailability.js'
 import WeekCalendar from './WeekCalendar.jsx'
 import EventCards, { EventCard } from './EventCards.jsx'
-import { useEventsFeed, posterEvents } from './useEventsFeed.js'
+import { useEventsFeed, spotlightSplit } from './useEventsFeed.js'
 import { useTimeTravel, useReveal } from './useTimeTravel.js'
 import { agesFor, gradeFor } from './ageing.js'
 import EnquiryForm from './EnquiryForm.jsx'
@@ -301,14 +301,18 @@ const WHATS_PHOTOS = [{ src: whatsOn.image, alt: '' }]
 function WhatsOn() {
   const photos = usePhotos('home.whatson', WHATS_PHOTOS)
   const feed = useEventsFeed()
-  const next = posterEvents(feed)[0]
+  const { spot } = spotlightSplit(feed)
+  const next = spot[0]
   return (
     <section className={`whats-on${next ? ' has-spot' : ''}`} id="whats-on">
       <Slideshow photos={photos} imgClass="whats-img" label="Photos of the bar" />
       <PhotoEditButton k="home.whatson" fallback={WHATS_PHOTOS} label="Edit background photos" />
       {next && (
         <div className="whats-spot">
-          <EventCard ev={next} spot />
+          <p className="eyebrow whats-spot-eyebrow">What’s on next</p>
+          <div className="whats-spot-cards">
+            {spot.map((e) => <EventCard key={e.id} ev={e} spot />)}
+          </div>
         </div>
       )}
     </section>

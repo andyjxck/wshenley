@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useEventsFeed, posterEvents, timeLabel, eventDayLabel, SHOW_EVENT_CARD, eventCardId } from './useEventsFeed.js'
+import { useEventsFeed, spotlightSplit, timeLabel, eventDayLabel, SHOW_EVENT_CARD, eventCardId } from './useEventsFeed.js'
 import { useContact } from './editables.js'
 import { Edit } from './site.jsx'
 
@@ -68,12 +68,12 @@ export function EventCard({ ev, spot }) {
   )
 }
 
-// Poster events from the staff app's events feed, next 7 days only, minus the one
+// Poster events from the staff app's events feed, next 7 days only, minus the ones
 // already spotlighted on the What's on photo. Nothing renders until the feed loads,
 // and nothing at all when no other upcoming event has a poster.
 export default function EventCards() {
   const feed = useEventsFeed()
-  const events = posterEvents(feed).slice(1)
+  const events = spotlightSplit(feed).rest
   if (typeof window === 'undefined' || !events.length) return null
   return (
     <section className="section events" id="events">

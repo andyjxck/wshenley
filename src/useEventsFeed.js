@@ -53,6 +53,15 @@ export function posterEvents(feed, days = 7, today = new Date()) {
 }
 
 // "Every Monday" for weekly events, "Mon 21 Dec" for one-offs — used on cards and the spotlight.
+// Poster events split into the spotlight group (everything happening on the soonest
+// day) and the rest, which fill the card grid below.
+export function spotlightSplit(feed, days = 7, today = new Date()) {
+  const all = posterEvents(feed, days, today)
+  if (!all.length) return { spot: [], rest: [] }
+  const first = ymdLocal(all[0].on)
+  return { spot: all.filter((e) => ymdLocal(e.on) === first), rest: all.filter((e) => ymdLocal(e.on) !== first) }
+}
+
 export function eventDayLabel(e) {
   return e.repeat === 'weekly'
     ? `Every ${e.on.toLocaleDateString('en-GB', { weekday: 'long' })}`

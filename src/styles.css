@@ -426,7 +426,9 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 
 /* ---------- What's on spotlight: the next poster event's flip card on the photo band ---------- */
 .whats-on.has-spot { padding: clamp(56px, 8vw, 110px) 0; }
-.whats-spot { display: flex; justify-content: center; }
+.whats-spot { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.whats-spot-eyebrow { margin: 0; }
+.whats-spot-cards { display: flex; justify-content: center; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
 .event-spot { width: min(300px, 76vw); margin: 0; flex: none; }
 @media (max-width: 700px) {
   .whats-on.has-spot { padding: clamp(44px, 11vw, 72px) 0; }
