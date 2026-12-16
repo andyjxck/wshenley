@@ -9,7 +9,7 @@ const PHONE_ICON = (
   </svg>
 )
 
-function EventCard({ ev }) {
+export function EventCard({ ev, spot }) {
   const [flipped, setFlipped] = useState(false)
   const ref = useRef(null)
   const contact = useContact()
@@ -31,7 +31,7 @@ function EventCard({ ev }) {
   }
   const when = eventWhen(ev)
   return (
-    <div className={`flip-card event-card reveal${flipped ? ' is-flipped' : ''}`} id={eventCardId(ev.id)} ref={ref}>
+    <div className={`flip-card event-card${spot ? ' event-spot' : ''} reveal${flipped ? ' is-flipped' : ''}`} id={eventCardId(ev.id)} ref={ref}>
       <div className={`flip-inner${flipped ? ' flipped' : ''}`}>
         <div className="flip-face flip-front event-front" role="button" tabIndex={flipped ? -1 : 0} aria-label={`${ev.title}, show details`} onClick={onFront} onKeyDown={onKey} aria-hidden={flipped}>
           <img src={ev.posterUrl} alt={`Poster for ${ev.title}`} loading="lazy" />
@@ -65,11 +65,12 @@ function EventCard({ ev }) {
   )
 }
 
-// Poster events from the staff app's events feed, next 7 days only. Nothing renders until the
-// feed loads, and nothing at all when no upcoming event has a poster.
+// Poster events from the staff app's events feed, next 7 days only, minus the one
+// already spotlighted on the What's on photo. Nothing renders until the feed loads,
+// and nothing at all when no other upcoming event has a poster.
 export default function EventCards() {
   const feed = useEventsFeed()
-  const events = posterEvents(feed)
+  const events = posterEvents(feed).slice(1)
   if (typeof window === 'undefined' || !events.length) return null
   return (
     <section className="section events" id="events">
