@@ -308,7 +308,7 @@ function WhatsOn() {
       <PhotoEditButton k="home.whatson" fallback={WHATS_PHOTOS} label="Edit background photos" />
       {next && (
         <div className="whats-spot">
-          <div className="wrap whats-spot-in">
+          <div className="wrap">
             <EventCard ev={next} spot />
           </div>
         </div>

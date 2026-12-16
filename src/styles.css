@@ -425,13 +425,11 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 .event-phone svg { width: 17px; height: 17px; flex: none; }
 
 /* ---------- What's on spotlight: the next poster event's flip card on the photo band ---------- */
-.whats-on.has-spot { padding-bottom: clamp(410px, 36vw, 470px); }
-.whats-spot { position: absolute; left: 0; right: 0; bottom: clamp(20px, 4vw, 48px); }
-.whats-spot-in { display: flex; justify-content: center; }
+.whats-on.has-spot { padding: clamp(56px, 8vw, 110px) 0; }
+.whats-spot { display: flex; justify-content: center; }
 .event-spot { width: min(300px, 76vw); margin: 0; flex: none; }
-.event-spot .flip-front { cursor: pointer; }
 @media (max-width: 700px) {
-  .whats-on.has-spot { padding-bottom: clamp(390px, 105vw, 460px); }
+  .whats-on.has-spot { padding: clamp(44px, 11vw, 72px) 0; }
   .event-spot { width: min(280px, 74vw); }
 }
 .rooms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 60px; }
