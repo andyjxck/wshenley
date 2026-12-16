@@ -30,7 +30,7 @@ export function EventCard({ ev, spot }) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip() }
   }
   return (
-    <div className={`flip-card event-card${spot ? ' event-spot' : ''} reveal${flipped ? ' is-flipped' : ''}`} id={eventCardId(ev.id)} ref={ref}>
+    <div className={`flip-card event-card${spot ? ' event-spot' : ''}${flipped ? ' is-flipped' : ''}`} id={eventCardId(ev.id)} ref={ref}>
       <div className={`flip-inner${flipped ? ' flipped' : ''}`}>
         <div className="flip-face flip-front event-front" role="button" tabIndex={flipped ? -1 : 0} aria-label={`${ev.title}, show details`} onClick={onFront} onKeyDown={onKey} aria-hidden={flipped}>
           <img src={ev.posterUrl} alt={`Poster for ${ev.title}`} loading="lazy" />
