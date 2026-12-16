@@ -37,7 +37,6 @@ export function EventCard({ ev, spot }) {
             <div className="event-photo">
               <img src={ev.posterUrl} alt={`Poster for ${ev.title}`} loading="lazy" />
             </div>
-            <div className="event-plate">{ev.title}</div>
           </div>
         </div>
         <div className="flip-face flip-back" aria-hidden={!flipped}>
