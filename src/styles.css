@@ -402,12 +402,13 @@ html[data-page="history"] .christmas-season .christmas-snow i {
    dark oak frame, poster edge-to-edge up front, cream placard on the
    back. The spotlight gets a grander frame. */
 .events {
-  background-color: #d8c6a8;
+  background-color: #e4e0d6;
   background-image:
-    linear-gradient(rgba(216, 198, 168, .5), rgba(216, 198, 168, .5)),
+    url('./assets/wallpaper.svg'),
+    linear-gradient(rgba(220, 210, 194, .45), rgba(220, 210, 194, .45)),
     url('./assets/wall-plaster.jpg');
-  background-blend-mode: multiply, normal;
-  background-size: auto, 900px;
+  background-blend-mode: normal, multiply, normal;
+  background-size: 96px 96px, auto, 900px;
 }
 .events .flip-grid { margin-bottom: 30px; position: relative; padding-top: 48px; }
 .events .flip-grid::before {
