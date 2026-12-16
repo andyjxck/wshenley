@@ -403,11 +403,11 @@ html[data-page="history"] .christmas-season .christmas-snow i {
    back. The spotlight gets a grander frame. */
 /* Wallpaper: "Damask pattern grey wallpaper.jpg", CC BY-SA 4.0, Wikimedia Commons. */
 .events {
-  background-color: #e2ded6;
+  background-color: var(--bg);
   background-image:
-    linear-gradient(rgba(226, 222, 214, .62), rgba(226, 222, 214, .62)),
+    linear-gradient(rgba(247, 245, 241, .82), rgba(247, 245, 241, .82)),
     url('./assets/wallpaper-damask.jpg');
-  background-blend-mode: normal, multiply;
+  background-blend-mode: normal, normal;
   background-size: auto, 1150px;
 }
 .events .flip-grid { margin-bottom: 30px; position: relative; padding-top: 48px; }
