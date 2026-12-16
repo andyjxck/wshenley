@@ -33,34 +33,36 @@ export function EventCard({ ev, spot }) {
     <div className={`flip-card event-card${spot ? ' event-spot' : ''}${flipped ? ' is-flipped' : ''}`} id={eventCardId(ev.id)} ref={ref}>
       <div className={`flip-inner${flipped ? ' flipped' : ''}`}>
         <div className="flip-face flip-front event-front" role="button" tabIndex={flipped ? -1 : 0} aria-label={`${ev.title}, show details`} onClick={onFront} onKeyDown={onKey} aria-hidden={flipped}>
-          <img src={ev.posterUrl} alt={`Poster for ${ev.title}`} loading="lazy" />
-          <span className="event-date">{eventDayLabel(ev)}</span>
-          <div className="flip-name event-name">
-            <h3>{ev.title}</h3>
-            <span className="flip-hint">Details</span>
+          <div className="event-mat">
+            <div className="event-photo">
+              <img src={ev.posterUrl} alt={`Poster for ${ev.title}`} loading="lazy" />
+            </div>
+            <div className="event-plate">{ev.title}</div>
           </div>
         </div>
         <div className="flip-face flip-back" aria-hidden={!flipped}>
-          <div className="event-back-head">
-            <span className="event-back-date">{eventDayLabel(ev)}</span>
-            <h3>{ev.title}</h3>
-            <p className="event-back-when">{[timeLabel(ev), ev.room].filter(Boolean).join(' · ')}</p>
-          </div>
-          <div className="flip-body event-back-body">
-            {ev.price && <p className="event-price">{ev.price}</p>}
-            {ev.description && (
-              <div className="event-desc">
-                {ev.description.split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => <p key={i}>{l}</p>)}
-              </div>
-            )}
-          </div>
-          <div className="flip-actions">
-            {ev.price && (
-              <a className="pill event-phone" href={contact.phoneHref} tabIndex={flipped ? 0 : -1} onClick={(e) => e.stopPropagation()} aria-label={`Call about ${ev.title}: ${ev.price}`}>
-                {PHONE_ICON}<span>{contact.phone}</span>
-              </a>
-            )}
-            <button className="flip-back-btn event-back-btn" tabIndex={flipped ? 0 : -1} onClick={(e) => { e.stopPropagation(); flip() }}>Back</button>
+          <div className="event-mat event-mat-back">
+            <div className="event-back-head">
+              <span className="event-back-date">{eventDayLabel(ev)}</span>
+              <h3>{ev.title}</h3>
+              <p className="event-back-when">{[timeLabel(ev), ev.room].filter(Boolean).join(' · ')}</p>
+            </div>
+            <div className="flip-body event-back-body">
+              {ev.price && <p className="event-price">{ev.price}</p>}
+              {ev.description && (
+                <div className="event-desc">
+                  {ev.description.split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => <p key={i}>{l}</p>)}
+                </div>
+              )}
+            </div>
+            <div className="flip-actions">
+              {ev.price && (
+                <a className="pill event-phone" href={contact.phoneHref} tabIndex={flipped ? 0 : -1} onClick={(e) => e.stopPropagation()} aria-label={`Call about ${ev.title}: ${ev.price}`}>
+                  {PHONE_ICON}<span>{contact.phone}</span>
+                </a>
+              )}
+              <button className="flip-back-btn event-back-btn" tabIndex={flipped ? 0 : -1} onClick={(e) => { e.stopPropagation(); flip() }}>Back</button>
+            </div>
           </div>
         </div>
       </div>
