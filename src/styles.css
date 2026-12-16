@@ -408,7 +408,7 @@ html[data-page="history"] .christmas-season .christmas-snow i {
     linear-gradient(rgba(220, 210, 194, .45), rgba(220, 210, 194, .45)),
     url('./assets/wall-plaster.jpg');
   background-blend-mode: normal, multiply, normal;
-  background-size: 96px 96px, auto, 900px;
+  background-size: 128px 128px, auto, 900px;
 }
 .events .flip-grid { margin-bottom: 30px; position: relative; padding-top: 48px; }
 .events .flip-grid::before {
