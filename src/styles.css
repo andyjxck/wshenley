@@ -401,14 +401,14 @@ html[data-page="history"] .christmas-season .christmas-snow i {
    The section is a plaster wall; timber-framed prints hang from a rail:
    dark oak frame, poster edge-to-edge up front, cream placard on the
    back. The spotlight gets a grander frame. */
+/* Wallpaper: "Damask pattern grey wallpaper.jpg", CC BY-SA 4.0, Wikimedia Commons. */
 .events {
-  background-color: #e4e0d6;
+  background-color: #e2ded6;
   background-image:
-    url('./assets/wallpaper.svg'),
-    linear-gradient(rgba(220, 210, 194, .45), rgba(220, 210, 194, .45)),
-    url('./assets/wall-plaster.jpg');
-  background-blend-mode: normal, multiply, normal;
-  background-size: 128px 128px, auto, 900px;
+    linear-gradient(rgba(226, 222, 214, .62), rgba(226, 222, 214, .62)),
+    url('./assets/wallpaper-damask.jpg');
+  background-blend-mode: normal, multiply;
+  background-size: auto, 1150px;
 }
 .events .flip-grid { margin-bottom: 30px; position: relative; padding-top: 48px; }
 .events .flip-grid::before {
