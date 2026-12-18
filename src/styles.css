@@ -424,7 +424,16 @@ html[data-page="history"] .christmas-season .christmas-snow i {
 @media (max-width: 720px) {
   .events .event-rows { display: flex; gap: 18px; overflow-x: auto; padding: 10px 0 8px; margin-top: 34px; scroll-snap-type: x proximity; }
   .events .event-row { display: contents; }
-  .events .event-row .event-card { flex: 0 0 min(64vw, 270px); max-width: none; scroll-snap-align: start; }
+  .events .event-row .event-card { flex: 0 0 min(74vw, 300px); max-width: none; scroll-snap-align: start; }
+  /* Taller cards so the back placard has room to breathe. */
+  .event-card { aspect-ratio: 3 / 4; }
+  .event-back-head { padding: 2px 2px 10px; }
+  .event-back-head h3 { font-size: 1.3rem; }
+  .event-back-when { margin-top: 6px; }
+  .event-price { font-size: .95rem; }
+  .event-desc p { font-size: .84rem; }
+  .event-mat-back { padding: 14px 14px 12px; }
+  .event-back-body { padding: 10px 2px 2px; }
 }
 .events .flip-grid .event-card { transition: transform .35s var(--ease); }
 .events .flip-grid .event-card:nth-child(4n + 1) { transform: rotate(-1.1deg); }
